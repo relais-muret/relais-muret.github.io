@@ -60,7 +60,7 @@ button,select,input{font:inherit;color:inherit}
   <p>Touchez une image. Tout est gratuit. Pour la traduction, touchez « Langue » en haut.</p>
   <nav class="tiles" aria-label="Rubriques">
     <a class="tile live" href="#manger"><svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="22" fill="#ffd8c2"/><circle cx="32" cy="36" r="15" fill="#fff" stroke="#d9480f" stroke-width="3"/><path d="M10 10v16a4 4 0 0 0 8 0V10M14 10v40" stroke="#2b1d14" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 10c-5 2-6 10-6 16h6v24" stroke="#2b1d14" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Colis alimentaires</a>
-    <a class="tile" href="#bientot"><span class="soon">bientôt</span><svg viewBox="0 0 64 64"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 5-6 7-10 7s-8-2-10-7z" fill="#cfe3f7" stroke="#1f5fa8" stroke-width="3" stroke-linejoin="round"/></svg>Se vêtir</a>
+    <a class="tile live" href="#vetir"><svg viewBox="0 0 64 64"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 5-6 7-10 7s-8-2-10-7z" fill="#cfe3f7" stroke="#1f5fa8" stroke-width="3" stroke-linejoin="round"/></svg>Se vêtir</a>
     <a class="tile" href="#bientot"><span class="soon">bientôt</span><svg viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="40" rx="8" fill="#d6f0df" stroke="#2f7d4f" stroke-width="3"/><rect x="18" y="16" width="28" height="14" rx="2" fill="#fff" stroke="#2f7d4f" stroke-width="3"/><circle cx="22" cy="40" r="3" fill="#2f7d4f"/><circle cx="42" cy="40" r="3" fill="#2f7d4f"/><path d="M18 56l6-8M46 56l-6-8" stroke="#2f7d4f" stroke-width="3" stroke-linecap="round"/></svg>Transports</a>
     <a class="tile" href="#bientot"><span class="soon">bientôt</span><svg viewBox="0 0 64 64"><circle cx="20" cy="20" r="8" fill="#ffe7a3" stroke="#a66b00" stroke-width="3"/><circle cx="44" cy="20" r="8" fill="#ffe7a3" stroke="#a66b00" stroke-width="3"/><path d="M6 52c0-10 6-16 14-16s14 6 14 16M30 52c0-10 6-16 14-16s14 6 14 16" fill="#fff3cf" stroke="#a66b00" stroke-width="3"/></svg>Sorties</a>
     <a class="tile" href="#bientot"><span class="soon">bientôt</span><svg viewBox="0 0 64 64"><path d="M10 14h44v30H28l-12 10V44h-6z" fill="#ece0f7" stroke="#6b3fa0" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="29" r="3" fill="#6b3fa0"/><circle cx="32" cy="29" r="3" fill="#6b3fa0"/><circle cx="42" cy="29" r="3" fill="#6b3fa0"/></svg>Boîte à idées</a>
@@ -76,7 +76,7 @@ button,select,input{font:inherit;color:inherit}
 .steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:36px;height:36px;border-radius:50%;background:var(--tom);color:#fff;font-weight:700;display:grid;place-items:center;font-size:19px}
 .steps b{display:block}
 .legend{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 0;font-size:16px}
-.kind{display:inline-block;font-weight:700;border-radius:999px;padding:4px 14px;color:#fff;font-size:15px}.kind.free{background:#2f7d4f}.kind.shop{background:#e67700}.kind.help{background:#1f5fa8}
+.kind{display:inline-block;font-weight:700;border-radius:999px;padding:4px 14px;color:#fff;font-size:15px}.kind.free{background:#2f7d4f}.kind.shop{background:#e67700}.kind.help{background:#1f5fa8}.kind.boutique{background:#b5179e}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
 .chip{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
 .chip[aria-pressed=true]{border-color:var(--tom);background:var(--tom);color:#fff}
@@ -137,7 +137,12 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
   <h2>Manger moins cher avec son téléphone</h2>
   <div class="apps" id="apps"></div>
 </section>
-<section class="wrap" id="bientot"><p>Les rubriques Se vêtir, Transports, Sorties et Boîte à idées arrivent bientôt.</p></section>
+<section class="wrap sec" id="vetir">
+  <h2><svg viewBox="0 0 64 64"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 5-6 7-10 7s-8-2-10-7z" fill="#cfe3f7" stroke="#1f5fa8" stroke-width="3" stroke-linejoin="round"/></svg>Se vêtir pas cher à Muret</h2>
+  <div class="legend"><span class="kind free">Gratuit · 0 €</span> vêtements donnés <span class="kind boutique">Boutique solidaire</span> petits prix, ouverte à tous</div>
+  <div class="list" id="listVet"></div>
+</section>
+<section class="wrap" id="bientot"><p>Les rubriques Transports, Sorties et Boîte à idées arrivent bientôt.</p></section>
 <footer><div class="wrap">Page mise à jour par l'équipe sociale du Relais. Les horaires peuvent changer : en cas de doute, appelez avant de vous déplacer. Une erreur ? Dites-le à l'équipe sociale.</div></footer>
 
 <style>
@@ -177,7 +182,7 @@ const PLACES=[
   video:"Croix-Rouge aide alimentaire comment ça marche"},
  {id:"secourscath",name:"Secours Catholique",what:"Aide alimentaire, vestiaire, apprentissage du français. Ouvert à tous, sans condition de religion.",
   kind:"free",tags:["Colis","Vêtements","Français"],f:["gratuit"],days:[3],
-  hours:["Distribution le jeudi","Accueil sur rendez-vous"],
+  hours:["Jeudi : 9h – 12h et 14h – 16h30","Accueil sur rendez-vous"],
   how:"Prenez rendez-vous par téléphone. Vous pouvez venir seul ou orienté par l'équipe sociale.",
   bring:"Pièce d'identité et papiers sur votre situation (à confirmer).",
   addr:"83 avenue Bernard IV, 31600 Muret",tel:"05 61 41 77 25",web:"https://ariegegaronne.secours-catholique.org/",
@@ -188,6 +193,36 @@ const APPS=[
  {name:"Too Good To Go",txt:"Paniers d'invendus des commerces de Muret, à environ un tiers du prix. Application gratuite.",url:"https://www.toogoodtogo.com/fr",video:"Too Good To Go comment ça marche"},
  {name:"Phenix",txt:"Même principe : paniers anti-gaspi en supermarché à petit prix.",url:"https://www.wearephenix.com/",video:"application Phenix panier anti gaspi"}
 ];
+const VET=[
+ {id:"vestiboutique",icon:"shirt",kind:"boutique",name:"Croix-Rouge – Vestiboutique",what:"Boutique de vêtements d'occasion à tout petit prix. Ouverte à tous.",
+  tags:["Vêtements","Chaussures","Ouvert à tous"],f:[],days:[1,2,3,4,5],
+  hours:["Du mardi au samedi","9h – 12h"],
+  how:"Venez directement, pas besoin d'inscription.",
+  bring:"Un sac et un peu d'argent (petits prix).",
+  addr:"20 rue Pierre Fons, 31600 Muret",tel:"05 61 56 10 08",web:"https://hautegaronne.croix-rouge.fr/les-unites-locales/muret/",
+  video:"Croix-Rouge vestiboutique boutique solidaire"},
+ {id:"vestiaire-sc",icon:"shirt",kind:"free",name:"Secours Catholique – Vestiaire",what:"Vêtements donnés pendant l'accueil du jeudi.",
+  tags:["Vêtements","Accueil"],f:[],days:[3],
+  hours:["Jeudi : 9h – 12h et 14h – 16h30"],
+  how:"Venez à l'accueil du jeudi ou appelez avant. Gratuit (à confirmer sur place).",
+  bring:"Un sac. Pièce d'identité si vous l'avez.",
+  addr:"83 avenue Bernard IV, 31600 Muret",tel:"05 61 41 77 25",web:"https://ariegegaronne.secours-catholique.org/",
+  video:"Secours Catholique vestiaire solidaire"},
+ {id:"emmaus-muret",icon:"shirt",kind:"boutique",name:"Emmaüs – Mur&em",what:"Boutique Emmaüs : vêtements, livres, jouets, petits meubles d'occasion.",
+  tags:["Vêtements","Jouets","Livres","Petits meubles"],f:[],days:[],
+  hours:["Horaires : appelez avant de venir"],
+  how:"Boutique ouverte à tous, petits prix.",
+  bring:"Un sac et un peu d'argent.",
+  addr:"1 place du Languedoc, 31600 Muret",tel:"05 61 52 02 26",web:"https://www.rreuse.org/organisations/emmaus-agir-mur-em",
+  video:"Emmaüs boutique solidaire comment ça marche"},
+ {id:"emmaus-labarthe",icon:"shirt",kind:"boutique",name:"Grand Emmaüs – Labarthe-sur-Lèze",what:"Très grand magasin Emmaüs (5 000 m²) : vêtements, meubles, électroménager.",
+  tags:["Vêtements","Meubles","Électroménager"],f:[],days:[1,2,4,5],
+  hours:["Mardi, mercredi, vendredi : 13h30 – 17h30","Samedi : toute la journée"],
+  how:"À environ 20 minutes de Muret. Utile pour équiper un logement.",
+  bring:"Un sac et un peu d'argent.",
+  addr:"Emmaüs, Labarthe-sur-Lèze",web:"https://www.lebonbon.fr/toulouse/bons-plans/grand-emmaus-5-000m²-vient-rouvrir-ses-portes-a-20-minutes-toulouse/",
+  video:"Emmaüs Labarthe-sur-Lèze"}
+];
 /* ===== fin des données ===== */
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -195,6 +230,7 @@ const D=["L","M","M","J","V","S","D"];
 const today=(new Date().getDay()+6)%7;
 const I={
  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+ shirt:'<svg viewBox="0 0 64 64" width="38" height="38"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 5-6 7-10 7s-8-2-10-7z" fill="#cfe3f7" stroke="#1f5fa8" stroke-width="3" stroke-linejoin="round"/></svg>',
  tel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>',
  step:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>',
@@ -207,8 +243,8 @@ const I={
 const maps=a=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(a);
 const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
 const card=p=>`<article class="card" id="${esc(p.id)}" data-f="${esc(p.f.join(" "))}" data-days="${p.days.join(",")}">
- <div class="card-h"><div class="badge">${p.f.includes("conseil")?I.help:I.bag}</div>
-  <div><span class="kind ${p.kind}">${{free:"Gratuit · 0 €",shop:"Épicerie solidaire · petit prix",help:"Se faire aider · gratuit"}[p.kind]}</span><h3 style="margin-top:6px">${esc(p.name)}</h3><p class="what">${esc(p.what)}</p></div></div>
+ <div class="card-h"><div class="badge">${p.icon==="shirt"?I.shirt:p.f.includes("conseil")?I.help:I.bag}</div>
+  <div><span class="kind ${p.kind}">${{free:"Gratuit · 0 €",shop:"Épicerie solidaire · petit prix",help:"Se faire aider · gratuit",boutique:"Boutique solidaire · petit prix"}[p.kind]}</span><h3 style="margin-top:6px">${esc(p.name)}</h3><p class="what">${esc(p.what)}</p></div></div>
  <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
  <div class="week" aria-label="Jours d'ouverture">${D.map((d,i)=>`<span class="day${p.days.includes(i)?" open":""}${i===today?" now":""}">${d}</span>`).join("")}</div>
  <ul class="hours">${p.hours.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>
@@ -218,7 +254,7 @@ const card=p=>`<article class="card" id="${esc(p.id)}" data-f="${esc(p.f.join(" 
   ${p.note?`<p class="warn">${I.step}<span>${esc(p.note)}</span></p>`:""}</div>
  <div class="acts">
   <a class="btn main" href="${maps(p.addr)}" target="_blank" rel="noopener">${I.pin}Y aller</a>
-  <a class="btn" href="tel:${p.tel.replace(/\s/g,"")}">${I.tel}${esc(p.tel)}</a>
+  ${p.tel?`<a class="btn" href="tel:${p.tel.replace(/\s/g,"")}">${I.tel}${esc(p.tel)}</a>`:""}
   <button class="btn" data-say="${esc(p.id)}">${I.ear}Écouter</button>
   <a class="btn" href="${yt(p.video)}" target="_blank" rel="noopener">${I.play}Vidéos</a>
   <a class="btn" href="${esc(p.web)}" target="_blank" rel="noopener">${I.web}Site</a>
@@ -226,6 +262,7 @@ const card=p=>`<article class="card" id="${esc(p.id)}" data-f="${esc(p.f.join(" 
  <p class="check">Infos vérifiées le ${VERIF}.</p></article>`;
 const list=document.getElementById("list");
 list.innerHTML=PLACES.map(card).join("");
+document.getElementById("listVet").innerHTML=VET.map(card).join("");
 document.getElementById("apps").innerHTML=APPS.map(a=>`<div class="app"><h3>${esc(a.name)}</h3><p>${esc(a.txt)}</p><div class="acts" style="padding:0"><a class="btn main" href="${esc(a.url)}" target="_blank" rel="noopener">${I.web}Ouvrir</a>${a.video?`<a class="btn" href="${yt(a.video)}" target="_blank" rel="noopener">${I.play}Vidéos</a>`:""}</div></div>`).join("");
 
 /* filtres */
@@ -240,7 +277,7 @@ chips.forEach(c=>c.addEventListener("click",()=>{
 
 /* lecture à voix haute (dans la langue affichée) */
 const say=t=>{try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=document.documentElement.lang||"fr";u.rate=.92;s.speak(u)}catch(e){}};
-list.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(!b)return;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(!b)return;
  const el=document.getElementById(b.dataset.say);say([...el.querySelectorAll("h3,.what,.hours li,.info p")].map(n=>n.textContent).join(". "))});
 document.getElementById("readAll").addEventListener("click",()=>{
  try{if(speechSynthesis.speaking){speechSynthesis.cancel();return}}catch(e){}
