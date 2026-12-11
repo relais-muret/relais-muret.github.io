@@ -87,10 +87,10 @@ button,select,input{font:inherit;color:inherit}
     <li><b>Choisissez un lieu ci-dessous</b>Regardez le jour d'ouverture et ce qu'il faut faire avant (inscription, rendez-vous).</li>
     <li><b>Venez avec vos papiers</b>Pièce d'identité ou récépissé, et si possible justificatifs de ressources. Prenez un grand sac.</li>
   </ol>
-  <div class="legend"><span class="kind free">Gratuit</span> colis donnés sans payer <span class="kind shop">Épicerie solidaire</span> petit prix, beaucoup moins cher qu'au magasin</div>
+  <div class="legend"><span class="kind free">Gratuit · 0 €</span> colis donnés sans payer <span class="kind shop">Épicerie solidaire</span> petit prix, beaucoup moins cher qu'au magasin</div>
   <div class="filters" role="group" aria-label="Filtrer">
     <button class="chip" data-f="all" aria-pressed="true">Tout</button>
-    <button class="chip" data-f="gratuit" aria-pressed="false">Gratuit</button>
+    <button class="chip" data-f="gratuit" aria-pressed="false">Gratuit · 0 €</button>
     <button class="chip" data-f="epicerie" aria-pressed="false">Épicerie solidaire</button>
     <button class="chip" data-f="bebe" aria-pressed="false">Bébé</button>
     <button class="chip" data-f="today" aria-pressed="false">Ouvert aujourd'hui</button>
@@ -208,7 +208,7 @@ const maps=a=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURICom
 const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
 const card=p=>`<article class="card" id="${esc(p.id)}" data-f="${esc(p.f.join(" "))}" data-days="${p.days.join(",")}">
  <div class="card-h"><div class="badge">${p.f.includes("conseil")?I.help:I.bag}</div>
-  <div><span class="kind ${p.kind}">${{free:"Gratuit",shop:"Épicerie solidaire · petit prix",help:"Se faire aider · gratuit"}[p.kind]}</span><h3 style="margin-top:6px">${esc(p.name)}</h3><p class="what">${esc(p.what)}</p></div></div>
+  <div><span class="kind ${p.kind}">${{free:"Gratuit · 0 €",shop:"Épicerie solidaire · petit prix",help:"Se faire aider · gratuit"}[p.kind]}</span><h3 style="margin-top:6px">${esc(p.name)}</h3><p class="what">${esc(p.what)}</p></div></div>
  <div class="tags">${p.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>
  <div class="week" aria-label="Jours d'ouverture">${D.map((d,i)=>`<span class="day${p.days.includes(i)?" open":""}${i===today?" now":""}">${d}</span>`).join("")}</div>
  <ul class="hours">${p.hours.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>
