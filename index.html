@@ -61,7 +61,7 @@ button,select,input{font:inherit;color:inherit}
   <nav class="tiles" aria-label="Rubriques">
     <a class="tile live" href="#manger"><svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="22" fill="#ffd8c2"/><circle cx="32" cy="36" r="15" fill="#fff" stroke="#d9480f" stroke-width="3"/><path d="M10 10v16a4 4 0 0 0 8 0V10M14 10v40" stroke="#2b1d14" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 10c-5 2-6 10-6 16h6v24" stroke="#2b1d14" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Colis alimentaires</a>
     <a class="tile live" href="#vetir"><svg viewBox="0 0 64 64"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 5-6 7-10 7s-8-2-10-7z" fill="#cfe3f7" stroke="#1f5fa8" stroke-width="3" stroke-linejoin="round"/></svg>Se vêtir</a>
-    <a class="tile" href="#bientot"><span class="soon">bientôt</span><svg viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="40" rx="8" fill="#d6f0df" stroke="#2f7d4f" stroke-width="3"/><rect x="18" y="16" width="28" height="14" rx="2" fill="#fff" stroke="#2f7d4f" stroke-width="3"/><circle cx="22" cy="40" r="3" fill="#2f7d4f"/><circle cx="42" cy="40" r="3" fill="#2f7d4f"/><path d="M18 56l6-8M46 56l-6-8" stroke="#2f7d4f" stroke-width="3" stroke-linecap="round"/></svg>Transports</a>
+    <a class="tile live" href="#fairtiq"><svg viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="40" rx="8" fill="#d6f0df" stroke="#2f7d4f" stroke-width="3"/><rect x="18" y="16" width="28" height="14" rx="2" fill="#fff" stroke="#2f7d4f" stroke-width="3"/><circle cx="22" cy="40" r="3" fill="#2f7d4f"/><circle cx="42" cy="40" r="3" fill="#2f7d4f"/><path d="M18 56l6-8M46 56l-6-8" stroke="#2f7d4f" stroke-width="3" stroke-linecap="round"/></svg>Train · FAIRTIQ</a>
     <a class="tile" href="#bientot"><span class="soon">bientôt</span><svg viewBox="0 0 64 64"><circle cx="20" cy="20" r="8" fill="#ffe7a3" stroke="#a66b00" stroke-width="3"/><circle cx="44" cy="20" r="8" fill="#ffe7a3" stroke="#a66b00" stroke-width="3"/><path d="M6 52c0-10 6-16 14-16s14 6 14 16M30 52c0-10 6-16 14-16s14 6 14 16" fill="#fff3cf" stroke="#a66b00" stroke-width="3"/></svg>Sorties</a>
     <a class="tile" href="#bientot"><span class="soon">bientôt</span><svg viewBox="0 0 64 64"><path d="M10 14h44v30H28l-12 10V44h-6z" fill="#ece0f7" stroke="#6b3fa0" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="29" r="3" fill="#6b3fa0"/><circle cx="32" cy="29" r="3" fill="#6b3fa0"/><circle cx="42" cy="29" r="3" fill="#6b3fa0"/></svg>Boîte à idées</a>
   </nav>
@@ -142,7 +142,51 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
   <div class="legend"><span class="kind free">Gratuit · 0 €</span> vêtements donnés <span class="kind boutique">Boutique solidaire</span> petits prix, ouverte à tous</div>
   <div class="list" id="listVet"></div>
 </section>
-<section class="wrap" id="bientot"><p>Les rubriques Transports, Sorties et Boîte à idées arrivent bientôt.</p></section>
+<style>
+.ft-price{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.ft-price div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+.ft-price b{display:block;font-size:20px}
+.ft-alert{background:#fff4e0;color:#5a3500;border:2px solid #f0a13a;border-radius:16px;padding:16px;margin:14px 0}
+.ft-alert h3{font-size:22px;margin-bottom:6px}
+.ft-video{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;margin:12px 0}
+.ft-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ft-acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+</style>
+<section class="wrap sec" id="fairtiq">
+  <h2><svg viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="40" rx="8" fill="#d6f0df" stroke="#2f7d4f" stroke-width="3"/><rect x="18" y="16" width="28" height="14" rx="2" fill="#fff" stroke="#2f7d4f" stroke-width="3"/><circle cx="22" cy="40" r="3" fill="#2f7d4f"/><circle cx="42" cy="40" r="3" fill="#2f7d4f"/><path d="M18 56l6-8M46 56l-6-8" stroke="#2f7d4f" stroke-width="3" stroke-linecap="round"/></svg>Prendre le train avec FAIRTIQ</h2>
+  <p>Avec l'appli <b>FAIRTIQ (rouge)</b>, pas besoin d'acheter un billet avant : on glisse « START » en montant et « STOP » en arrivant. L'appli calcule le meilleur prix. Valable dans les trains et cars liO en Occitanie (Muret ↔ Toulouse par exemple).</p>
+  <div class="ft-acts">
+    <a class="btn main" href="https://apps.apple.com/fr/app/fairtiq/id1094360403" target="_blank" rel="noopener">Télécharger (iPhone)</a>
+    <a class="btn main" href="https://play.google.com/store/apps/details?id=com.fairtiq.android" target="_blank" rel="noopener">Télécharger (Android)</a>
+  </div>
+  <ol class="steps">
+    <li><b>Installer et créer le compte</b>Numéro de téléphone (code reçu par SMS), e-mail, carte bancaire. Choisir la région « liO Train Occitanie ».</li>
+    <li><b>Activer la localisation</b>et les notifications du téléphone. Sans localisation, l'appli ne marche pas.</li>
+    <li><b>Avant de monter : glisser START</b>sur le quai de départ. Le billet apparaît dans l'appli.</li>
+    <li><b>Contrôle : montrer le QR code</b>de l'appli et une pièce d'identité.</li>
+    <li><b>À l'arrivée : glisser STOP</b>après être descendu. Le prix est payé automatiquement.</li>
+  </ol>
+  <div class="ft-video"><iframe src="https://www.youtube-nocookie.com/embed/2YHwwZKEtE8?cc_load_policy=1" title="Vidéo : voyager avec FAIRTIQ et liO" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+  <div class="ft-acts">
+    <a class="btn" href="https://www.youtube.com/results?search_query=FAIRTIQ+tuto+start+stop" target="_blank" rel="noopener">Plus de vidéos FAIRTIQ</a>
+    <a class="btn" href="https://www.youtube.com/@liOOccitanie" target="_blank" rel="noopener">Chaîne vidéo liO</a>
+  </div>
+  <p style="font-size:15px;color:var(--soft)">Sous-titres dans votre langue : dans la vidéo, touchez ⚙ → Sous-titres → Traduire automatiquement.</p>
+  <h3 style="font-size:24px;margin-top:18px">Combien ça coûte ?</h3>
+  <div class="ft-price">
+    <div><b>12 – 26 ans · « +=0 »</b>-50 % sur les 10 premiers trajets du mois, puis gratuit à partir du 11e.</div>
+    <div><b>27 – 59 ans · « +=Flex »</b>Réductions jusqu'à -90 % : plus on voyage dans le mois, moins on paie.</div>
+    <div><b>60 ans et + · « +=- »</b>Réductions jusqu'à -90 % en train, -50 % en car.</div>
+  </div>
+  <p style="font-size:15px;color:var(--soft)">Un trajet coûte au minimum 1 €. Les TGV et Intercités ne sont pas compris.</p>
+  <div class="ft-alert">
+    <h3>Pas de carte bancaire ? Petits revenus ?</h3>
+    <p style="margin:0 0 8px">FAIRTIQ demande une carte bancaire. Sinon, il existe <b>SolidariO'</b> : <b>20 trajets gratuits</b> en train liO pendant 6 mois, et -75 % sur les autres trajets. Pour : demandeurs d'emploi, RSA, AAH, ASPA, demandeurs d'asile, protection internationale.</p>
+    <p style="margin:0 0 10px">La demande se fait en ligne avec l'équipe sociale (pièce d'identité, justificatif de domicile, attestation). Les trajets se chargent ensuite sur la carte Pastel, au guichet de la gare.</p>
+    <a class="btn main" href="https://www.ter.sncf.com/occitanie/tarifs-cartes/carte-solidaire" target="_blank" rel="noopener">En savoir plus sur SolidariO'</a>
+  </div>
+</section>
+<section class="wrap" id="bientot"><p>Les rubriques Sorties et Boîte à idées arrivent bientôt.</p></section>
 <footer><div class="wrap">Page mise à jour par l'équipe sociale du Relais. Les horaires peuvent changer : en cas de doute, appelez avant de vous déplacer. Une erreur ? Dites-le à l'équipe sociale.</div></footer>
 
 <style>
