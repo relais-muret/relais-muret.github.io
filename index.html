@@ -63,6 +63,7 @@ button,select,input{font:inherit;color:inherit}
     <a class="tile live" href="#manger"><svg viewBox="0 0 64 64"><circle cx="32" cy="36" r="22" fill="#ffd8c2"/><circle cx="32" cy="36" r="15" fill="#fff" stroke="#d9480f" stroke-width="3"/><path d="M10 10v16a4 4 0 0 0 8 0V10M14 10v40" stroke="#2b1d14" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M52 10c-5 2-6 10-6 16h6v24" stroke="#2b1d14" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Colis alimentaires</a>
     <a class="tile live" href="#vetir"><svg viewBox="0 0 64 64"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 5-6 7-10 7s-8-2-10-7z" fill="#cfe3f7" stroke="#1f5fa8" stroke-width="3" stroke-linejoin="round"/></svg>Se vêtir</a>
     <a class="tile live" href="#fairtiq"><svg viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="40" rx="8" fill="#d6f0df" stroke="#2f7d4f" stroke-width="3"/><rect x="18" y="16" width="28" height="14" rx="2" fill="#fff" stroke="#2f7d4f" stroke-width="3"/><circle cx="22" cy="40" r="3" fill="#2f7d4f"/><circle cx="42" cy="40" r="3" fill="#2f7d4f"/><path d="M18 56l6-8M46 56l-6-8" stroke="#2f7d4f" stroke-width="3" stroke-linecap="round"/></svg>Train · FAIRTIQ</a>
+    <a class="tile live" href="#infos"><svg viewBox="0 0 64 64"><path d="M10 26h10l22-12v36L20 38H10z" fill="#ffe7a3" stroke="#a66b00" stroke-width="3" stroke-linejoin="round"/><path d="M18 38l4 14h8l-4-14" fill="#fff3cf" stroke="#a66b00" stroke-width="3" stroke-linejoin="round"/><path d="M48 22a12 12 0 0 1 0 20" stroke="#a66b00" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Infos Muret</a>
     <a class="tile" href="#bientot"><span class="soon">bientôt</span><svg viewBox="0 0 64 64"><circle cx="20" cy="20" r="8" fill="#ffe7a3" stroke="#a66b00" stroke-width="3"/><circle cx="44" cy="20" r="8" fill="#ffe7a3" stroke="#a66b00" stroke-width="3"/><path d="M6 52c0-10 6-16 14-16s14 6 14 16M30 52c0-10 6-16 14-16s14 6 14 16" fill="#fff3cf" stroke="#a66b00" stroke-width="3"/></svg>Sorties</a>
     <a class="tile" href="#bientot"><span class="soon">bientôt</span><svg viewBox="0 0 64 64"><path d="M10 14h44v30H28l-12 10V44h-6z" fill="#ece0f7" stroke="#6b3fa0" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="29" r="3" fill="#6b3fa0"/><circle cx="32" cy="29" r="3" fill="#6b3fa0"/><circle cx="42" cy="29" r="3" fill="#6b3fa0"/></svg>Boîte à idées</a>
   </nav>
@@ -185,6 +186,28 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
     <p style="margin:0 0 8px">FAIRTIQ demande une carte bancaire. Sinon, il existe <b>SolidariO'</b> : <b>20 trajets gratuits</b> en train liO pendant 6 mois, et -75 % sur les autres trajets. Pour : demandeurs d'emploi, RSA, AAH, ASPA, demandeurs d'asile, protection internationale.</p>
     <p style="margin:0 0 10px">La demande se fait en ligne avec l'équipe sociale (pièce d'identité, justificatif de domicile, attestation). Les trajets se chargent ensuite sur la carte Pastel, au guichet de la gare.</p>
     <a class="btn main" href="https://www.ter.sncf.com/occitanie/tarifs-cartes/carte-solidaire" target="_blank" rel="noopener">En savoir plus sur SolidariO'</a>
+  </div>
+</section>
+<style>
+.so{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:14px 0}
+.so a{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:var(--card);border:2px solid var(--line);text-decoration:none;font-weight:700;min-height:64px}
+.so a small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.so i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-style:normal;font-size:20px;font-weight:700}
+</style>
+<section class="wrap sec" id="infos">
+  <h2><svg viewBox="0 0 64 64"><path d="M10 26h10l22-12v36L20 38H10z" fill="#ffe7a3" stroke="#a66b00" stroke-width="3" stroke-linejoin="round"/><path d="M18 38l4 14h8l-4-14" fill="#fff3cf" stroke="#a66b00" stroke-width="3" stroke-linejoin="round"/><path d="M48 22a12 12 0 0 1 0 20" stroke="#a66b00" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Rester informé à Muret</h2>
+  <p>Fêtes, sorties gratuites, travaux, alertes : suivez la ville sur votre téléphone. Touchez « S'abonner » ou « Suivre ». Pour traduire un message : « Voir la traduction ».</p>
+  <h3 style="font-size:22px;margin-top:10px">Ville de Muret (officiel)</h3>
+  <div class="so">
+    <a href="https://www.instagram.com/villedemuret/" target="_blank" rel="noopener"><i style="background:#c13584">IG</i><span>Instagram<small>@villedemuret</small></span></a>
+    <a href="https://www.facebook.com/Muret31/" target="_blank" rel="noopener"><i style="background:#1877f2">f</i><span>Facebook<small>Ville de Muret</small></span></a>
+    <a href="https://www.youtube.com/channel/UCKIKCOXKRP0Qz2Z_-zvpBEA" target="_blank" rel="noopener"><i style="background:#e62117">▶</i><span>YouTube<small>Vidéos de la ville</small></span></a>
+    <a href="https://www.mairie-muret.fr/muret-bouge/evenements-agenda-ville-de-muret" target="_blank" rel="noopener"><i style="background:#2f7d4f">📅</i><span>Agenda<small>Événements, souvent gratuits</small></span></a>
+  </div>
+  <h3 style="font-size:22px;margin-top:10px">Actualités locales</h3>
+  <div class="so">
+    <a href="https://www.instagram.com/actu.muret/" target="_blank" rel="noopener"><i style="background:#c13584">IG</i><span>Instagram<small>@actu.muret</small></span></a>
+    <a href="https://www.mairie-muret.fr/" target="_blank" rel="noopener"><i style="background:#1f5fa8">🏛</i><span>Site de la mairie<small>mairie-muret.fr</small></span></a>
   </div>
 </section>
 <section class="wrap" id="bientot"><p>Les rubriques Sorties et Boîte à idées arrivent bientôt.</p></section>
