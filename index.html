@@ -64,7 +64,7 @@ button,select,input{font:inherit;color:inherit}
     <a class="tile live" href="#vetir"><svg viewBox="0 0 64 64"><path d="M22 8l-14 8 6 12 6-3v31h24V25l6 3 6-12-14-8c-2 5-6 7-10 7s-8-2-10-7z" fill="#cfe3f7" stroke="#1f5fa8" stroke-width="3" stroke-linejoin="round"/></svg>Se vêtir</a>
     <a class="tile live" href="#fairtiq"><svg viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="40" rx="8" fill="#d6f0df" stroke="#2f7d4f" stroke-width="3"/><rect x="18" y="16" width="28" height="14" rx="2" fill="#fff" stroke="#2f7d4f" stroke-width="3"/><circle cx="22" cy="40" r="3" fill="#2f7d4f"/><circle cx="42" cy="40" r="3" fill="#2f7d4f"/><path d="M18 56l6-8M46 56l-6-8" stroke="#2f7d4f" stroke-width="3" stroke-linecap="round"/></svg>Train · FAIRTIQ</a>
     <a class="tile live" href="#infos"><svg viewBox="0 0 64 64"><path d="M10 26h10l22-12v36L20 38H10z" fill="#ffe7a3" stroke="#a66b00" stroke-width="3" stroke-linejoin="round"/><path d="M18 38l4 14h8l-4-14" fill="#fff3cf" stroke="#a66b00" stroke-width="3" stroke-linejoin="round"/><path d="M48 22a12 12 0 0 1 0 20" stroke="#a66b00" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Infos Muret</a>
-    <a class="tile" href="#bientot"><span class="soon">bientôt</span><svg viewBox="0 0 64 64"><circle cx="20" cy="20" r="8" fill="#ffe7a3" stroke="#a66b00" stroke-width="3"/><circle cx="44" cy="20" r="8" fill="#ffe7a3" stroke="#a66b00" stroke-width="3"/><path d="M6 52c0-10 6-16 14-16s14 6 14 16M30 52c0-10 6-16 14-16s14 6 14 16" fill="#fff3cf" stroke="#a66b00" stroke-width="3"/></svg>Sorties</a>
+    <a class="tile live" href="#sorties"><svg viewBox="0 0 64 64"><circle cx="20" cy="20" r="8" fill="#ffe7a3" stroke="#a66b00" stroke-width="3"/><circle cx="44" cy="20" r="8" fill="#ffe7a3" stroke="#a66b00" stroke-width="3"/><path d="M6 52c0-10 6-16 14-16s14 6 14 16M30 52c0-10 6-16 14-16s14 6 14 16" fill="#fff3cf" stroke="#a66b00" stroke-width="3"/></svg>Sorties</a>
     <a class="tile" href="#bientot"><span class="soon">bientôt</span><svg viewBox="0 0 64 64"><path d="M10 14h44v30H28l-12 10V44h-6z" fill="#ece0f7" stroke="#6b3fa0" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="29" r="3" fill="#6b3fa0"/><circle cx="32" cy="29" r="3" fill="#6b3fa0"/><circle cx="42" cy="29" r="3" fill="#6b3fa0"/></svg>Boîte à idées</a>
   </nav>
 </section>
@@ -210,7 +210,55 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
     <a href="https://www.mairie-muret.fr/" target="_blank" rel="noopener"><i style="background:#1f5fa8">🏛</i><span>Site de la mairie<small>mairie-muret.fr</small></span></a>
   </div>
 </section>
-<section class="wrap" id="bientot"><p>Les rubriques Sorties et Boîte à idées arrivent bientôt.</p></section>
+<style>
+.so2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin:14px 0}
+.out{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.out h3{margin:0;font-size:24px}.out .em{font-size:40px;line-height:1}
+.out ul{margin:0;padding-left:20px}.out li{margin:3px 0}
+.bud{background:#fff4d6;border-radius:14px;padding:10px 12px;font-weight:700}
+.out .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.out .btns a{flex:1 1 130px;text-align:center;padding:12px;border-radius:14px;background:#0b6e80;color:#fff;text-decoration:none;font-weight:700}
+.out .btns a.alt{background:#e8590c}
+.tip{background:#e3f4f7;border-left:6px solid #0b6e80;border-radius:12px;padding:12px 14px;margin:12px 0}
+</style>
+<section class="wrap sec" id="sorties">
+  <h2><svg viewBox="0 0 64 64"><circle cx="46" cy="18" r="9" fill="#ffd43b" stroke="#a66b00" stroke-width="3"/><path d="M6 50c8-6 14-6 22 0s14 6 22 0 10-4 10-4v12H6z" fill="#74c0fc" stroke="#1f5fa8" stroke-width="3" stroke-linejoin="round"/></svg>Sorties en famille</h2>
+  <p>Des idées de sorties, avec le prix et comment y aller. <b>Les prix changent : vérifiez avant de partir.</b> Les enfants de moins de 4 ans (parc) ou 2 ans (zoo) entrent gratuitement.</p>
+  <div class="tip"><b>Astuce train à 1 €</b> : le 1er week-end de chaque mois (sauf juillet et août), les trains liO coûtent 1 € le trajet. Les billets sortent 10 jours avant, en nombre limité. Muret → Narbonne = 2 trains, donc 2 € l'aller.<br><b>Moins de 27 ans</b> : trains liO à 1 € en été (environ mi-juillet → mi-août).</div>
+  <div class="so2">
+    <article class="out"><div class="em">🎢</div><h3>Walygator Sud-Ouest</h3>
+      <p>Parc d'attractions près d'Agen. En été, le parc aquatique est inclus.</p>
+      <ul><li><b>Ouvert</b> : d'avril à début novembre (pas tous les jours, voir le calendrier)</li>
+      <li><b>Prix</b> : adulte 30 € (37 € en été) · enfant 4–10 ans 25 € (29 € en été)</li>
+      <li><b>Y aller</b> : train Muret → Toulouse → Agen, puis bus ligne 10, arrêt « Walygator ». En voiture : parking 5 €.</li></ul>
+      <div class="bud">Famille 2 adultes + 2 enfants : environ 110 € (130 € en été) + le transport</div>
+      <div class="btns"><a href="https://www.walygatorparc.com/sudouest/" target="_blank" rel="noopener">Site du parc</a><a class="alt" href="https://www.google.com/maps/dir/?api=1&origin=Muret&destination=Walygator+Sud-Ouest+Roquefort" target="_blank" rel="noopener">Le chemin</a><a href="https://www.youtube.com/results?search_query=Walygator+Sud-Ouest" target="_blank" rel="noopener">Vidéos</a></div></article>
+    <article class="out"><div class="em">🦁</div><h3>Zoo African Safari</h3>
+      <p>À Plaisance-du-Touch : éléphants, lions, girafes… Un parcours à pied, un en voiture.</p>
+      <ul><li><b>Ouvert</b> : tous les jours (10h–18h l'hiver, plus tard l'été)</li>
+      <li><b>Prix</b> : adulte 22 € · enfant 2–10 ans 17 € · moins cher en réservant sur internet</li>
+      <li><b>Y aller</b> : environ 30 min en voiture depuis Muret (pas de bus direct)</li></ul>
+      <div class="bud">Famille 2 adultes + 2 enfants : environ 78 € + l'essence</div>
+      <div class="btns"><a href="https://www.zoo-africansafari.com/" target="_blank" rel="noopener">Site du zoo</a><a class="alt" href="https://www.google.com/maps/dir/?api=1&origin=Muret&destination=Zoo+African+Safari+Plaisance-du-Touch" target="_blank" rel="noopener">Le chemin</a><a href="https://www.youtube.com/results?search_query=zoo+African+Safari+Plaisance-du-Touch" target="_blank" rel="noopener">Vidéos</a></div></article>
+    <article class="out"><div class="em">🏖️</div><h3>La mer à Narbonne-Plage</h3>
+      <p>Grande plage de sable. La plage est gratuite.</p>
+      <ul><li><b>Y aller</b> : train Muret → Toulouse → Narbonne (environ 2 h 30), puis bus jusqu'à la plage</li>
+      <li><b>Prix du train</b> : variable, souvent 10 à 20 € l'aller par adulte. 2 € l'aller le week-end à 1 €.</li>
+      <li><b>Apporter</b> : eau, crème solaire, casquette, pique-nique</li></ul>
+      <div class="bud">Famille de 4, week-end à 1 € : environ 16 € aller-retour + le bus</div>
+      <div class="btns"><a href="https://www.ter.sncf.com/occitanie" target="_blank" rel="noopener">Horaires train</a><a class="alt" href="https://www.google.com/maps/dir/?api=1&origin=Gare+de+Muret&destination=Narbonne-Plage&travelmode=transit" target="_blank" rel="noopener">Le chemin</a><a href="https://www.youtube.com/results?search_query=Narbonne-Plage" target="_blank" rel="noopener">Vidéos</a></div></article>
+    <article class="out"><div class="em">⛱️</div><h3>La mer à Gruissan</h3>
+      <p>Village de pêcheurs, plage et étangs. La plage est gratuite.</p>
+      <ul><li><b>Y aller</b> : train jusqu'à Narbonne (comme pour Narbonne-Plage), puis bus jusqu'à Gruissan</li>
+      <li><b>Prix du train</b> : comme Narbonne</li>
+      <li><b>À voir</b> : le port, la tour de Barberousse, les maisons sur pilotis</li></ul>
+      <div class="bud">Famille de 4, week-end à 1 € : environ 16 € aller-retour + le bus</div>
+      <div class="btns"><a href="https://www.gruissan-mediterranee.com/" target="_blank" rel="noopener">Office de tourisme</a><a class="alt" href="https://www.google.com/maps/dir/?api=1&origin=Gare+de+Muret&destination=Gruissan&travelmode=transit" target="_blank" rel="noopener">Le chemin</a><a href="https://www.youtube.com/results?search_query=Gruissan+plage" target="_blank" rel="noopener">Vidéos</a></div></article>
+  </div>
+  <p>Pour payer le train avec le téléphone : voir <a href="#fairtiq">FAIRTIQ</a>.</p>
+</section>
+
+<section class="wrap" id="bientot"><p>La rubrique Boîte à idées arrive bientôt.</p></section>
 <footer><div class="wrap">Page mise à jour par l'équipe sociale du Relais. Les horaires peuvent changer : en cas de doute, appelez avant de vous déplacer. Une erreur ? Dites-le à l'équipe sociale.</div></footer>
 
 <style>
