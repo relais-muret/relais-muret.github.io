@@ -267,13 +267,25 @@ dialog::backdrop{background:#0008}
 .dh{display:flex;gap:8px;align-items:center;padding:14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
 .dh input{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);padding:0 12px;background:var(--bg);font-size:17px}
 .langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px;padding:12px}
-.langs button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:17px}
+.langs button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:17px;padding:6px 8px;line-height:1.2}
+.langs button small{display:block;font-weight:400;font-size:13px;color:var(--soft);margin-top:2px}
+.novb{display:flex;flex-direction:column;gap:10px;padding:18px}.novb a,.novb button{min-height:52px;border-radius:14px;border:0;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}.novb a{background:#0b6e80;color:#fff}.novb button{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
 .note{padding:0 14px 14px;font-size:15px;color:var(--soft)}
 </style>
 <dialog id="dlg" aria-label="Choisir une langue">
   <div class="dh"><input id="q" type="search" placeholder="Langue / Language" aria-label="Chercher une langue"><button class="pill" id="close" aria-label="Fermer">✕</button></div>
-  <div class="langs" id="langs"></div>
+  <div class="langs notranslate" id="langs" translate="no"></div>
   <p class="note" id="lnote">La page s'ouvre traduite par Google Traduction. Astuce : sur votre téléphone, le navigateur peut aussi proposer « Traduire » en haut de la page.</p>
+</dialog>
+<dialog id="nov" aria-label="Pas de voix">
+  <div class="novb">
+    <p style="font-size:18px;margin:0"><b>🔈 Votre téléphone n'a pas de voix pour cette langue.</b></p>
+    <p style="margin:0">Ouvrez cette page dans l'application <b>Microsoft Edge</b> (gratuite), puis menu ⋯ → <b>« Lecture à voix haute »</b>. Elle a des voix pour beaucoup plus de langues.</p>
+    <a href="https://apps.apple.com/app/microsoft-edge/id1288723196" target="_blank" rel="noopener">Edge pour iPhone</a>
+    <a href="https://play.google.com/store/apps/details?id=com.microsoft.emmx" target="_blank" rel="noopener">Edge pour Android</a>
+    <p style="margin:0">Vous pouvez aussi demander à l'équipe sociale.</p>
+    <button id="novClose" type="button">OK</button>
+  </div>
 </dialog>
 
 <script>
@@ -391,22 +403,41 @@ chips.forEach(c=>c.addEventListener("click",()=>{
   el.hidden=!ok;});
 }));
 
-/* lecture à voix haute (dans la langue affichée) */
-const say=t=>{try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=document.documentElement.lang||"fr";u.rate=.92;s.speak(u)}catch(e){}};
+/* lecture à voix haute : dans la langue affichée, même après traduction */
+const curLang=()=>{try{const p=new URLSearchParams(location.search).get("_x_tr_tl");if(p)return p}catch(e){}return document.documentElement.lang||"fr"};
+const ALIAS={"fa-AF":["fa-AF","prs","fa"],"iw":["he"],"jw":["jv"],"tl":["fil","tl"],"zh-CN":["zh-CN","zh"],"zh-TW":["zh-TW","zh-HK","zh"],"yue":["yue","zh-HK"],"pt":["pt-BR","pt"],"no":["nb","no"],"ms-Arab":["ms"],"pa-Arab":["pa"]};
+let VOICES=[];const loadV=()=>{try{VOICES=speechSynthesis.getVoices()||[]}catch(e){}};loadV();try{speechSynthesis.addEventListener("voiceschanged",loadV)}catch(e){}
+const pickVoice=l=>{const want=(ALIAS[l]||[l]).map(x=>x.toLowerCase());const vs=VOICES.map(v=>[v,(v.lang||"").toLowerCase().replace("_","-")]);
+ for(const w of want){const f=vs.find(x=>x[1]===w);if(f)return f[0]}
+ for(const w of want){const bse=w.split("-")[0];const f=vs.find(x=>x[1].split("-")[0]===bse);if(f)return f[0]}
+ return null};
+const nov=document.getElementById("nov");
+const say=t=>{try{const s=speechSynthesis;s.cancel();const l=curLang();const u=new SpeechSynthesisUtterance(t);u.rate=.92;
+ const v=pickVoice(l);
+ if(v){u.voice=v;u.lang=v.lang}else if(VOICES.length&&!/^fr/.test(l)){try{nov.showModal()}catch(e){nov.setAttribute("open","")}return}else{u.lang=l}
+ s.speak(u)}catch(e){try{nov.showModal()}catch(_){}}};
+document.getElementById("novClose").addEventListener("click",()=>nov.close());
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(!b)return;
  const el=document.getElementById(b.dataset.say);say([...el.querySelectorAll("h3,.what,.hours li,.info p")].map(n=>n.textContent).join(". "))});
 document.getElementById("readAll").addEventListener("click",()=>{
  try{if(speechSynthesis.speaking){speechSynthesis.cancel();return}}catch(e){}
  say([...document.querySelectorAll(".hero h1,.hero p,#manger h2,.steps li,.legend,.card .kind,.card h3,.card .what,.card .hours li")].map(n=>n.textContent).join(". "))});
 
-/* langues : toutes au même niveau, triées par nom */
-const L=[["af","Afrikaans"],["sq","Shqip"],["am","አማርኛ"],["ar","العربية"],["hy","Հայերեն"],["az","Azərbaycanca"],["bn","বাংলা"],["bg","Български"],["my","မြန်မာ"],["ca","Català"],["zh-CN","中文"],["hr","Hrvatski"],["cs","Čeština"],["da","Dansk"],["fa-AF","دری"],["nl","Nederlands"],["en","English"],["et","Eesti"],["fa","فارسی"],["fi","Suomi"],["ka","ქართული"],["de","Deutsch"],["el","Ελληνικά"],["ha","Hausa"],["he","עברית"],["hi","हिन्दी"],["hu","Magyar"],["ig","Igbo"],["id","Bahasa Indonesia"],["it","Italiano"],["ja","日本語"],["kk","Қазақша"],["ko","한국어"],["ku","Kurdî (Kurmancî)"],["ckb","کوردی (سۆرانی)"],["ky","Кыргызча"],["lt","Lietuvių"],["mk","Македонски"],["mg","Malagasy"],["ms","Bahasa Melayu"],["mn","Монгол"],["ne","नेपाली"],["no","Norsk"],["ps","پښتو"],["pl","Polski"],["pt","Português"],["pa","ਪੰਜਾਬੀ"],["ro","Română"],["ru","Русский"],["sr","Српски"],["so","Soomaali"],["es","Español"],["sw","Kiswahili"],["sv","Svenska"],["tl","Tagalog"],["ta","தமிழ்"],["tg","Тоҷикӣ"],["th","ไทย"],["ti","ትግርኛ"],["tr","Türkçe"],["tk","Türkmençe"],["uk","Українська"],["ur","اردو"],["uz","Oʻzbekcha"],["vi","Tiếng Việt"],["wo","Wolof"],["yo","Yorùbá"],["ff","Fulfulde"],["ln","Lingála"],["bm","Bamanankan"],["fr","Français"]].sort((a,b)=>a[1].localeCompare(b[1]));
+/* langues : toutes celles de Google Traduction, au même niveau, triées par nom */
+const L0=[["ar", "العربية", "Arabe"], ["fa-AF", "دری", "Dari"], ["ab", "", "Abkhaze"], ["ace", "", "Aceh"], ["ach", "", "Acholi"], ["aa", "", "Afar"], ["af", "Afrikaans", "Afrikaans"], ["sq", "Shqip", "Albanais"], ["de", "Deutsch", "Allemand"], ["alz", "", "Alur"], ["am", "አማርኛ", "Amharique"], ["hy", "Հայերեն", "Arménien"], ["as", "", "Assamais"], ["av", "", "Avar"], ["awa", "", "Awadhi"], ["ay", "", "Aymara"], ["az", "Azərbaycanca", "Azéri"], ["ba", "", "Bachkir"], ["ban", "", "Balinais"], ["bal", "", "Baloutchi"], ["bm", "Bamanankan", "Bambara"], ["bci", "", "Baoulé"], ["eu", "", "Basque"], ["btx", "", "Batak Karo"], ["bts", "", "Batak Simalungun"], ["bbc", "", "Batak Toba"], ["bem", "", "Bemba"], ["bn", "বাংলা", "Bengali"], ["bew", "", "Betawi"], ["bho", "", "Bhodjpouri"], ["bik", "", "Bicol"], ["be", "", "Biélorusse"], ["bs", "", "Bosniaque"], ["bua", "", "Bouriate"], ["br", "", "Breton"], ["bg", "Български", "Bulgare"], ["yue", "", "Cantonais"], ["ca", "Català", "Catalan"], ["ceb", "", "Cebuano"], ["ch", "", "Chamorro"], ["ny", "", "Chichewa"], ["zh-CN", "中文", "Chinois (simplifié)"], ["zh-TW", "", "Chinois (traditionnel)"], ["chk", "", "Chuuk"], ["si", "", "Cinghalais"], ["ko", "한국어", "Coréen"], ["co", "", "Corse"], ["ht", "", "Créole haïtien"], ["mfe", "", "Créole mauricien"], ["crs", "", "Créole seychellois"], ["hr", "Hrvatski", "Croate"], ["da", "Dansk", "Danois"], ["din", "", "Dinka"], ["dyu", "", "Dioula"], ["dv", "", "Divéhi"], ["doi", "", "Dogri"], ["dov", "", "Dombe"], ["dz", "", "Dzongkha"], ["es", "Español", "Espagnol"], ["eo", "", "Espéranto"], ["et", "Eesti", "Estonien"], ["ee", "", "Ewe"], ["fo", "", "Féroïen"], ["fj", "", "Fidjien"], ["fi", "Suomi", "Finnois"], ["fon", "", "Fon"], ["fr-CA", "", "Français (Canada)"], ["fur", "", "Frioulan"], ["fy", "", "Frison"], ["gaa", "", "Ga"], ["gd", "", "Gaélique (Écosse)"], ["gl", "", "Galicien"], ["cy", "", "Gallois"], ["ka", "ქართული", "Géorgien"], ["el", "Ελληνικά", "Grec"], ["gn", "", "Guarani"], ["gu", "", "Gujarati"], ["cnh", "", "Hakha Chin"], ["ha", "Hausa", "Haoussa"], ["haw", "", "Hawaïen"], ["iw", "עברית", "Hébreu"], ["hil", "", "Hiligaïnon"], ["hi", "हिन्दी", "Hindi"], ["hmn", "", "Hmong"], ["hu", "Magyar", "Hongrois"], ["hrx", "", "Hunsrik"], ["iba", "", "Iban"], ["ig", "Igbo", "Igbo"], ["ilo", "", "Ilocano"], ["id", "Bahasa Indonesia", "Indonésien"], ["iu-Latn", "", "Inuktut (latin)"], ["iu", "", "Inuktut (syllabique)"], ["ga", "", "Irlandais"], ["is", "", "Islandais"], ["it", "Italiano", "Italien"], ["ja", "日本語", "Japonais"], ["jw", "Basa Jawa", "Javanais"], ["kac", "", "Jingpo"], ["kl", "", "Kalaallisut"], ["kn", "", "Kannada"], ["kr", "", "Kanuri"], ["kk", "Қазақша", "Kazakh"], ["kha", "", "Khasi"], ["km", "", "Khmer"], ["cgg", "", "Kiga"], ["kg", "", "Kikongo"], ["rw", "", "Kinyarwanda"], ["ky", "Кыргызча", "Kirghiz"], ["ktu", "", "Kituba"], ["trp", "", "Kok Borok"], ["kv", "", "Komi"], ["gom", "", "Konkani"], ["kri", "", "Krio"], ["ku", "Kurdî (Kurmancî)", "Kurde (Kurmandji)"], ["ckb", "کوردی (سۆرانی)", "Kurde (Sorani)"], ["lo", "", "Laotien"], ["ltg", "", "Latgalien"], ["la", "", "Latin"], ["lv", "", "Letton"], ["lij", "", "Ligure"], ["li", "", "Limbourgeois"], ["ln", "Lingála", "Lingala"], ["lt", "Lietuvių", "Lituanien"], ["lmo", "", "Lombard"], ["lg", "", "Luganda"], ["luo", "", "Luo"], ["lb", "", "Luxembourgeois"], ["mak", "", "Macassar"], ["mk", "Македонски", "Macédonien"], ["mad", "", "Madurais"], ["mai", "", "Maïthili"], ["ms-Arab", "", "Malais (Jawi)"], ["ms", "Bahasa Melayu", "Malaisien"], ["ml", "", "Malayalam"], ["mg", "Malagasy", "Malgache"], ["mt", "", "Maltais"], ["mam", "", "Mam"], ["gv", "", "Manx"], ["mi", "", "Maori"], ["mr", "", "Marathi"], ["chm", "", "Mari des prairies"], ["mh", "", "Marshallais"], ["mwr", "", "Marwari"], ["yua", "", "Maya yucatèque"], ["mni-Mtei", "", "Meitei (Manipuri)"], ["min", "", "Minangkabau"], ["lus", "", "Mizo"], ["mn", "Монгол", "Mongol"], ["my", "မြန်မာ", "Myanmar (Birman)"], ["nhe", "", "Nahuatl (Huasteca oriental)"], ["ndc-ZW", "", "Ndau"], ["nr", "", "Ndébélé (Sud)"], ["nl", "Nederlands", "Néerlandais"], ["ne", "नेपाली", "Népalais"], ["new", "", "Nepalbhasa (Newari)"], ["bm-Nkoo", "", "NKo"], ["no", "Norsk", "Norvégien"], ["nus", "", "Nuer"], ["oc", "", "Occitan"], ["or", "", "Odia (Oriya)"], ["om", "", "Oromo"], ["os", "", "Ossète"], ["udm", "", "Oudmourte"], ["ug", "", "Ouïgour"], ["uz", "Oʻzbekcha", "Ouzbek"], ["ps", "پښتو", "Pachtô"], ["pam", "", "Pampangan"], ["pag", "", "Pangasinan"], ["pa", "ਪੰਜਾਬੀ", "Panjabi (Gurmukhi)"], ["pa-Arab", "", "Panjabi (Shahmukhi)"], ["pap", "", "Papiamento"], ["jam", "", "Patois jamaïcain"], ["fa", "فارسی", "Persan"], ["ff", "Fulfulde", "Peul"], ["tl", "Tagalog", "Philippin"], ["pl", "Polski", "Polonais"], ["pt", "Português", "Portugais (Brésil)"], ["pt-PT", "", "Portugais (Portugal)"], ["kek", "", "Q'eqchi'"], ["qu", "", "Quechua"], ["rom", "", "Romani"], ["ro", "Română", "Roumain"], ["rn", "", "Roundi"], ["ru", "Русский", "Russe"], ["se", "", "Same (Nord)"], ["sm", "", "Samoan"], ["sg", "", "Sango"], ["sa", "", "Sanskrit"], ["sat-Latn", "", "Santali (latin)"], ["sat", "", "Santali (ol chiki)"], ["nso", "", "Sepedi"], ["sr", "Српски", "Serbe"], ["st", "", "Sesotho"], ["shn", "", "Shan"], ["sn", "", "Shona"], ["scn", "", "Sicilien"], ["szl", "", "Silésien"], ["sd", "", "Sindhî"], ["sk", "", "Slovaque"], ["sl", "", "Slovène"], ["so", "Soomaali", "Somali"], ["su", "", "Soundanais"], ["sus", "", "Soussou"], ["sv", "Svenska", "Suédois"], ["sw", "Kiswahili", "Swahili"], ["ss", "", "Swati"], ["tg", "Тоҷикӣ", "Tadjik"], ["ty", "", "Tahitien"], ["ber-Latn", "", "Tamazight"], ["ber", "", "Tamazight (Tifinagh)"], ["ta", "தமிழ்", "Tamoul"], ["tt", "", "Tatar"], ["crh", "", "Tatar de Crimée (cyrillique)"], ["crh-Latn", "", "Tatar de Crimée (latin)"], ["cs", "Čeština", "Tchèque"], ["ce", "", "Tchétchène"], ["cv", "", "Tchouvache"], ["te", "", "Telugu"], ["tet", "", "Tétoum"], ["th", "ไทย", "Thaï"], ["bo", "", "Tibétain"], ["ti", "ትግርኛ", "Tigrigna"], ["tiv", "", "Tiv"], ["tpi", "", "Tok pisin"], ["to", "", "Tongien"], ["tcy", "", "Toulou"], ["tyv", "", "Touvain"], ["lua", "", "Tshiluba"], ["ts", "", "Tsonga"], ["tn", "", "Tswana"], ["tum", "", "Tumbuka"], ["tr", "Türkçe", "Turc"], ["tk", "Türkmençe", "Turkmène"], ["ak", "", "Twi"], ["uk", "Українська", "Ukrainien"], ["ur", "اردو", "Urdu"], ["ve", "", "Venda"], ["vec", "", "Vénitien"], ["vi", "Tiếng Việt", "Vietnamien"], ["war", "", "Waray-waray"], ["wo", "Wolof", "Wolof"], ["xh", "", "Xhosa"], ["sah", "", "Yakoute"], ["yi", "", "Yiddish"], ["yo", "Yorùbá", "Yoruba"], ["zap", "", "Zapotèque"], ["zu", "", "Zoulou"], ["en", "English", "Anglais"]];
+const natName=(c,n)=>{if(n)return n;try{const x=new Intl.DisplayNames([c],{type:"language"}).of(c);if(x&&x!==c)return x.charAt(0).toUpperCase()+x.slice(1)}catch(e){}return ""};
+const L=L0.map(([c,n,f])=>[c,natName(c,n),f]).sort((a,b)=>a[2].localeCompare(b[2],"fr"));
 const dlg=document.getElementById("dlg"),box=document.getElementById("langs"),q=document.getElementById("q");
-const draw=()=>{const t=q.value.trim().toLowerCase();box.innerHTML=L.filter(([c,n])=>!t||n.toLowerCase().includes(t)||c.includes(t)).map(([c,n])=>`<button data-l="${c}" lang="${c}">${esc(n)}</button>`).join("")};
+const norm=x=>(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const draw=()=>{const t=norm(q.value.trim());box.innerHTML=L.filter(([c,n,f])=>!t||norm(n).includes(t)||norm(f).includes(t)||c.toLowerCase().startsWith(t)).map(([c,n,f])=>`<button data-l="${c}" lang="${c}"><b>${esc(n||f)}</b>${n&&norm(n)!==norm(f)?`<small>${esc(f)}</small>`:""}</button>`).join("")};
 draw();q.addEventListener("input",draw);
 document.getElementById("langBtn").addEventListener("click",()=>{try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}});
 document.getElementById("close").addEventListener("click",()=>dlg.close());
 box.addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;const c=b.dataset.l;
+ const ORIG="https://relais-muret.github.io/";
+ if(/\.translate\.goog$/.test(location.hostname)){
+  if(c==="fr"){location.href=ORIG+location.hash;return}
+  const u=new URL(location.href);u.searchParams.set("_x_tr_tl",c);location.href=u.toString();return}
  const url=location.href.split("#")[0];
  if(c==="fr"){dlg.close();return}
  if(/^https?:/.test(url)&&!/claude\.ai|claudeusercontent|localhost/.test(url)){
