@@ -65,7 +65,7 @@ button,select,input{font:inherit;color:inherit}
     <a class="tile live" href="#fairtiq"><svg viewBox="0 0 64 64"><rect x="12" y="8" width="40" height="40" rx="8" fill="#d6f0df" stroke="#2f7d4f" stroke-width="3"/><rect x="18" y="16" width="28" height="14" rx="2" fill="#fff" stroke="#2f7d4f" stroke-width="3"/><circle cx="22" cy="40" r="3" fill="#2f7d4f"/><circle cx="42" cy="40" r="3" fill="#2f7d4f"/><path d="M18 56l6-8M46 56l-6-8" stroke="#2f7d4f" stroke-width="3" stroke-linecap="round"/></svg>Train · FAIRTIQ</a>
     <a class="tile live" href="#infos"><svg viewBox="0 0 64 64"><path d="M10 26h10l22-12v36L20 38H10z" fill="#ffe7a3" stroke="#a66b00" stroke-width="3" stroke-linejoin="round"/><path d="M18 38l4 14h8l-4-14" fill="#fff3cf" stroke="#a66b00" stroke-width="3" stroke-linejoin="round"/><path d="M48 22a12 12 0 0 1 0 20" stroke="#a66b00" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Infos Muret</a>
     <a class="tile live" href="#sorties"><svg viewBox="0 0 64 64"><circle cx="20" cy="20" r="8" fill="#ffe7a3" stroke="#a66b00" stroke-width="3"/><circle cx="44" cy="20" r="8" fill="#ffe7a3" stroke="#a66b00" stroke-width="3"/><path d="M6 52c0-10 6-16 14-16s14 6 14 16M30 52c0-10 6-16 14-16s14 6 14 16" fill="#fff3cf" stroke="#a66b00" stroke-width="3"/></svg>Sorties en famille</a>
-    <a class="tile" href="#bientot"><span class="soon">bientôt</span><svg viewBox="0 0 64 64"><path d="M10 14h44v30H28l-12 10V44h-6z" fill="#ece0f7" stroke="#6b3fa0" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="29" r="3" fill="#6b3fa0"/><circle cx="32" cy="29" r="3" fill="#6b3fa0"/><circle cx="42" cy="29" r="3" fill="#6b3fa0"/></svg>Boîte à idées</a>
+    <a class="tile live" href="#idees"><svg viewBox="0 0 64 64"><path d="M10 14h44v30H28l-12 10V44h-6z" fill="#ece0f7" stroke="#6b3fa0" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="29" r="3" fill="#6b3fa0"/><circle cx="32" cy="29" r="3" fill="#6b3fa0"/><circle cx="42" cy="29" r="3" fill="#6b3fa0"/></svg>Boîte à idées</a>
   </nav>
 </section>
 
@@ -276,7 +276,76 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
   <p>Pour payer le train avec le téléphone : voir <a href="#fairtiq">FAIRTIQ</a>.</p>
 </section>
 
-<section class="wrap" id="bientot"><p>La rubrique Boîte à idées arrive bientôt.</p></section>
+<style>
+#idees .cats{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#idees .cats button{min-height:52px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:17px;cursor:pointer;color:var(--ink)}
+#idees .cats button[aria-pressed="true"]{background:#6b3fa0;border-color:#6b3fa0;color:#fff}
+#idees textarea{width:100%;min-height:140px;border-radius:16px;border:2px solid var(--line);padding:12px;font-size:18px;background:var(--card);color:var(--ink);box-sizing:border-box}
+#idees .rec{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#f3ecfb;border-radius:18px;padding:14px;margin:12px 0}
+#idees .mic{width:84px;height:84px;border-radius:50%;border:0;background:#6b3fa0;color:#fff;font-size:36px;cursor:pointer;flex:none}
+#idees .mic.on{background:#c92a2a;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#idees .send{width:100%;min-height:60px;border:0;border-radius:16px;background:#2f7d4f;color:#fff;font-size:20px;font-weight:800;cursor:pointer;margin-top:8px}
+#idees .send:disabled{opacity:.5;cursor:not-allowed}
+#idees .priv{background:#e9f5e1;border-left:6px solid #2f7d4f;border-radius:12px;padding:12px 14px;margin:12px 0}
+#idees .msg{font-weight:700;font-size:18px;margin-top:10px}
+#idees .hp{position:absolute;left:-9999px}
+</style>
+<section class="wrap sec" id="idees">
+  <h2><svg viewBox="0 0 64 64"><path d="M10 14h44v30H28l-12 10V44h-6z" fill="#ece0f7" stroke="#6b3fa0" stroke-width="3" stroke-linejoin="round"/><circle cx="22" cy="29" r="3" fill="#6b3fa0"/><circle cx="32" cy="29" r="3" fill="#6b3fa0"/><circle cx="42" cy="29" r="3" fill="#6b3fa0"/></svg>Boîte à idées</h2>
+  <p>Une idée d'activité, de sortie, d'atelier ? Une envie, une remarque ? Dites-le-nous : <b>écrivez dans votre langue</b> ou <b>parlez</b> avec le micro.</p>
+  <div class="priv">🔒 <b>C'est anonyme.</b> Ne mettez pas votre nom. Votre message est envoyé seulement à l'équipe du Relais. Personne d'autre ne peut le lire.</div>
+  <p><b>1. C'est à propos de :</b></p>
+  <div class="cats" id="ideesCats">
+    <button type="button" data-c="Activité" aria-pressed="true">⚽ Activité</button>
+    <button type="button" data-c="Sortie" aria-pressed="false">🚌 Sortie</button>
+    <button type="button" data-c="Atelier" aria-pressed="false">🎨 Atelier</button>
+    <button type="button" data-c="Vie au foyer" aria-pressed="false">🏠 Vie au foyer</button>
+    <button type="button" data-c="Autre" aria-pressed="false">💬 Autre</button>
+  </div>
+  <p><b>2. Écrivez</b> (dans n'importe quelle langue) :</p>
+  <textarea id="ideesTxt" dir="auto" maxlength="5000" aria-label="Votre idée"></textarea>
+  <p><b>… ou parlez</b> (2 minutes maximum) :</p>
+  <div class="rec">
+    <button type="button" class="mic" id="ideesMic" aria-label="Enregistrer">🎤</button>
+    <div style="flex:1;min-width:180px"><div id="ideesRecTxt" style="font-weight:700">Touchez le micro pour parler. Touchez encore pour arrêter.</div>
+      <audio id="ideesAudio" controls hidden style="width:100%;margin-top:8px"></audio>
+      <button type="button" id="ideesDel" hidden style="margin-top:8px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 12px;font-weight:700;color:var(--ink)">🗑 Effacer et recommencer</button></div>
+  </div>
+  <input class="hp" id="ideesHp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button type="button" class="send" id="ideesSend">✉️ Envoyer à l'équipe</button>
+  <div class="msg" id="ideesMsg" role="status"></div>
+</section>
+<script>
+(()=>{const URL_IDEES="https://script.google.com/macros/s/AKfycbw4t9RcxSkshlkKfP9EAIzXo7sM8CaUgXw6Rx-Tn5aQTtG_iJodKrNP3Wra3zjvMOmJ/exec";
+const $=id=>document.getElementById(id);let cat="Activité",rec=null,chunks=[],blob=null,timer=null,t0=0;
+$("ideesCats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;[...$("ideesCats").children].forEach(x=>x.setAttribute("aria-pressed",x===b))});
+const lang=()=>{try{const p=new URLSearchParams(location.search).get("_x_tr_tl");if(p)return p}catch(e){}return "fr"};
+const stopRec=()=>{if(rec&&rec.state==="recording")rec.stop();clearInterval(timer);$("ideesMic").classList.remove("on")};
+$("ideesMic").addEventListener("click",async()=>{
+ if(rec&&rec.state==="recording"){stopRec();return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];
+  rec=new MediaRecorder(st);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
+   const a=$("ideesAudio");a.src=URL.createObjectURL(blob);a.hidden=false;$("ideesDel").hidden=false;$("ideesRecTxt").textContent="✅ Message enregistré. Vous pouvez l'écouter."};
+  rec.start();t0=Date.now();$("ideesMic").classList.add("on");
+  timer=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);$("ideesRecTxt").textContent="🔴 Enregistrement… "+s+" s (touchez pour arrêter)";if(s>=120)stopRec()},500);
+ }catch(e){$("ideesRecTxt").textContent="Le micro n'est pas autorisé. Autorisez le micro dans votre téléphone, ou demandez à l'équipe sociale."}});
+$("ideesDel").addEventListener("click",()=>{blob=null;$("ideesAudio").hidden=true;$("ideesDel").hidden=true;$("ideesRecTxt").textContent="Touchez le micro pour parler. Touchez encore pour arrêter."});
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(b)});
+$("ideesSend").addEventListener("click",async()=>{
+ const texte=$("ideesTxt").value.trim(),m=$("ideesMsg");
+ if(!texte&&!blob){m.textContent="✏️ Écrivez ou enregistrez un message d'abord.";return}
+ if(!/^https:/.test(URL_IDEES)){m.textContent="⏳ La boîte à idées sera bientôt ouverte. Merci de réessayer plus tard.";return}
+ const btn=$("ideesSend");btn.disabled=true;m.textContent="Envoi en cours…";
+ try{const d={categorie:cat,texte,langue:lang(),website:$("ideesHp").value};
+  if(blob){d.audio=await b64(blob);d.mime=blob.type}
+  await fetch(URL_IDEES,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});
+  m.textContent="✅ Merci ! Votre idée a bien été envoyée à l'équipe.";$("ideesTxt").value="";$("ideesDel").click();
+ }catch(e){m.textContent="❌ L'envoi n'a pas marché. Vérifiez internet et réessayez."}
+ btn.disabled=false});
+})();
+</script>
 <footer><div class="wrap">Page mise à jour par l'équipe sociale du Relais. Les horaires peuvent changer : en cas de doute, appelez avant de vous déplacer. Une erreur ? Dites-le à l'équipe sociale.</div></footer>
 
 <style>
