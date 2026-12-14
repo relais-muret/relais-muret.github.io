@@ -333,13 +333,20 @@ $("ideesMic").addEventListener("click",async()=>{
  }catch(e){$("ideesRecTxt").textContent="Le micro n'est pas autorisé. Autorisez le micro dans votre téléphone, ou demandez à l'équipe sociale."}});
 $("ideesDel").addEventListener("click",()=>{blob=null;$("ideesAudio").hidden=true;$("ideesDel").hidden=true;$("ideesRecTxt").textContent="Touchez le micro pour parler. Touchez encore pour arrêter."});
 const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(String(f.result).split(",")[1]);f.readAsDataURL(b)});
+/* convertit l'enregistrement en WAV 16 kHz mono : lisible partout et compris par la transcription */
+const toWav=async b=>{const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();const buf=await new Promise((ok,ko)=>{b.arrayBuffer().then(a=>ac.decodeAudioData(a,ok,ko))});try{ac.close()}catch(e){}
+ const sr=16000,n=Math.ceil(buf.duration*sr);const off=new OfflineAudioContext(1,n,sr);const src=off.createBufferSource();src.buffer=buf;src.connect(off.destination);src.start();const r=await off.startRendering();const ch=r.getChannelData(0);
+ const v=new DataView(new ArrayBuffer(44+ch.length*2));const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,"RIFF");v.setUint32(4,36+ch.length*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,ch.length*2,true);
+ for(let i=0;i<ch.length;i++){const x=Math.max(-1,Math.min(1,ch[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7fff,true)}
+ return new Blob([v],{type:"audio/wav"})};
 $("ideesSend").addEventListener("click",async()=>{
  const texte=$("ideesTxt").value.trim(),m=$("ideesMsg");
  if(!texte&&!blob){m.textContent="✏️ Écrivez ou enregistrez un message d'abord.";return}
  if(!/^https:/.test(URL_IDEES)){m.textContent="⏳ La boîte à idées sera bientôt ouverte. Merci de réessayer plus tard.";return}
  const btn=$("ideesSend");btn.disabled=true;m.textContent="Envoi en cours…";
  try{const d={categorie:cat,texte,langue:lang(),website:$("ideesHp").value};
-  if(blob){d.audio=await b64(blob);d.mime=blob.type}
+  if(blob){try{const w=await toWav(blob);d.audio=await b64(w);d.mime="audio/wav"}catch(e){d.audio=await b64(blob);d.mime=blob.type}}
   await fetch(URL_IDEES,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)});
   m.textContent="✅ Merci ! Votre idée a bien été envoyée à l'équipe.";$("ideesTxt").value="";$("ideesDel").click();
  }catch(e){m.textContent="❌ L'envoi n'a pas marché. Vérifiez internet et réessayez."}
