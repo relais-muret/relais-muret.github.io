@@ -524,7 +524,9 @@ const pickVoice=l=>{const want=(ALIAS[l]||[l]).map(x=>x.toLowerCase());const vs=
 const nov=document.getElementById("nov");
 let talking=false;const DBG=/[?&]debug=1/.test(location.search);
 const dbg=m=>{if(!DBG)return;let d=document.getElementById("dbg");if(!d){d=document.createElement("pre");d.id="dbg";d.style.cssText="position:fixed;left:6px;right:6px;bottom:6px;z-index:99;background:#000;color:#0f0;font:12px monospace;padding:8px;border-radius:8px;max-height:40vh;overflow:auto;white-space:pre-wrap";document.body.appendChild(d)}d.textContent+=m+"\n"};
-const say=t=>{try{const s=window.speechSynthesis;s.cancel();const l=curLang();
+/* iPhone : jouer un son muet bascule l'audio en mode "lecture", pour que la voix sorte même si le téléphone est en silencieux */
+let unmuted=false;const unmute=()=>{if(unmuted)return;try{const a=new Audio("data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgICAAgA==");a.setAttribute("playsinline","");a.volume=0.01;const p=a.play();if(p&&p.catch)p.catch(()=>{});unmuted=true}catch(e){}};
+const say=t=>{try{unmute();const s=window.speechSynthesis;s.cancel();const l=curLang();
  const u=new SpeechSynthesisUtterance(t);u.rate=.92;window._u=u;
  const base=x=>(x||"").toLowerCase().split(/[-_]/)[0];
  if(/^fr/i.test(l)){u.lang="fr-FR"}            /* français : comme avant, la voix par défaut du téléphone */
