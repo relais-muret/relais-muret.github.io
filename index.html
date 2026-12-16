@@ -524,15 +524,18 @@ const pickVoice=l=>{const want=(ALIAS[l]||[l]).map(x=>x.toLowerCase());const vs=
  for(const w of want){const bse=w.split("-")[0];const f=vs.find(x=>x[1].split("-")[0]===bse);if(f)return f[0]}
  return null};
 const nov=document.getElementById("nov");
-let talking=false;
-const say=t=>{try{const s=speechSynthesis;if(s.speaking||s.pending)s.cancel();const l=curLang();const u=new SpeechSynthesisUtterance(t);u.rate=.92;
+let talking=false;const DBG=/[?&]debug=1/.test(location.search);
+const dbg=m=>{if(!DBG)return;let d=document.getElementById("dbg");if(!d){d=document.createElement("pre");d.id="dbg";d.style.cssText="position:fixed;left:6px;right:6px;bottom:6px;z-index:99;background:#000;color:#0f0;font:12px monospace;padding:8px;border-radius:8px;max-height:40vh;overflow:auto;white-space:pre-wrap";document.body.appendChild(d)}d.textContent+=m+"\n"};
+const say=t=>{try{const s=window.speechSynthesis;s.cancel();const l=curLang();
+ const u=new SpeechSynthesisUtterance(t);u.rate=.92;window._u=u;
  const base=x=>(x||"").toLowerCase().split(/[-_]/)[0];
- const v=pickVoice(l);
- if(!v&&VOICES.length&&!/^fr/.test(l)){try{nov.showModal()}catch(e){nov.setAttribute("open","")}return}
- /* on laisse le téléphone choisir sa voix par défaut ; on impose une voix seulement pour une langue voisine (ex. dari lu en persan) */
- if(v&&base(v.lang)!==base(l)){u.voice=v;u.lang=v.lang}else{u.lang=v?v.lang:l}
- u.onstart=()=>{talking=true};u.onend=u.onerror=()=>{talking=false};
- s.speak(u);if(s.paused)s.resume()}catch(e){try{nov.showModal()}catch(_){}}};
+ if(/^fr/i.test(l)){u.lang="fr-FR"}            /* français : comme avant, la voix par défaut du téléphone */
+ else{const v=pickVoice(l);
+  if(!v&&VOICES.length){try{nov.showModal()}catch(e){nov.setAttribute("open","")}dbg("pas de voix pour "+l+" ("+VOICES.length+" voix)");return}
+  if(v&&base(v.lang)!==base(l)){u.voice=v;u.lang=v.lang}else{u.lang=v?v.lang:l}}
+ u.onstart=()=>{talking=true;dbg("start "+u.lang)};u.onend=()=>{talking=false;dbg("fin")};u.onerror=e=>{talking=false;dbg("erreur "+(e.error||e))};
+ dbg("speak lang="+u.lang+" voix="+(u.voice?u.voice.name:"défaut")+" nbVoix="+VOICES.length+" len="+t.length);
+ s.speak(u)}catch(e){dbg("exception "+e)}};
 document.getElementById("novClose").addEventListener("click",()=>nov.close());
 document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(!b)return;
  const el=document.getElementById(b.dataset.say);say([...el.querySelectorAll("h3,.what,.hours li,.info p")].map(n=>n.textContent).join(". "))});
