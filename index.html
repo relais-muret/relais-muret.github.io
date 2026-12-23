@@ -64,6 +64,7 @@ h2 .ico{margin-right:10px}
   <nav class="tiles" aria-label="Rubriques">
     <a class="tile live" href="#manger"><span class="ico" aria-hidden="true">🧺</span>Colis alimentaires</a>
     <a class="tile live" href="#vetir"><span class="ico" aria-hidden="true">👕</span>Se vêtir</a>
+    <a class="tile live" href="#laver"><span class="ico" aria-hidden="true">🫧</span>Laveries</a>
     <a class="tile live" href="#fairtiq"><span class="ico" aria-hidden="true">🚆</span>Train · FAIRTIQ</a>
     <a class="tile live" href="#infos"><span class="ico" aria-hidden="true">📣</span>Infos Muret</a>
     <a class="tile live" href="#sorties"><span class="ico" aria-hidden="true">🎡</span>Sorties en famille</a>
@@ -145,6 +146,79 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
   <h2><span class="ico" aria-hidden="true">👕</span>Se vêtir pas cher à Muret</h2>
   <div class="legend"><span class="kind free">Gratuit · 0 €</span> vêtements donnés <span class="kind boutique">Boutique solidaire</span> petits prix, ouverte à tous</div>
   <div class="list" id="listVet"></div>
+</section>
+<style>.kind.lav{background:#0b7285}.lav-price{font-size:20px;font-weight:800;margin:10px 16px 0;padding:8px 12px;border-radius:12px;background:light-dark(#e3f4f7,#12343b)}</style>
+<section class="wrap sec" id="laver">
+  <h2><span class="ico" aria-hidden="true">🫧</span>Laver son linge à Muret</h2>
+  <div class="tip">Rangées de la moins chère à la plus chère. Prenez des pièces ou une carte bancaire. La lessive est souvent comprise dans la machine. Comptez environ 1 heure (lavage 30 min + séchage).</div>
+  <div class="list" id="listLav">
+<article class="card" id="lav-barry">
+ <div class="card-h"><div class="badge" style="font-size:34px">🫧</div>
+  <div><span class="kind lav">1 · La moins chère</span><h3 style="margin-top:6px">Barry laverie</h3><p class="what">Laverie libre-service rénovée fin 2024. Parking devant et derrière.</p></div></div>
+ <p class="lav-price">💶 8 kg : 5,50 € · 16 kg : 9,50 €</p>
+ <div class="tags"><span class="tag">Lavage 8 et 16 kg</span><span class="tag">Séchage</span><span class="tag">Espèces ou carte</span><span class="tag">Point relais colis</span></div>
+ <div class="week" aria-label="Jours d'ouverture"><span class="day open">L</span><span class="day open">M</span><span class="day open">M</span><span class="day open">J</span><span class="day open">V</span><span class="day open">S</span><span class="day open">D</span></div>
+ <ul class="hours"><li>Tous les jours : 7h – 21h</li></ul>
+ <div class="info"><p>📍 <span>20 avenue Roger Tissandié, 31600 Muret</span></p></div>
+ <div class="acts">
+  <a class="btn main" href="https://www.google.com/maps/dir/?api=1&destination=20%20avenue%20Roger%20Tissandi%C3%A9%2C%2031600%20Muret" target="_blank" rel="noopener">🧭 Itinéraire</a>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Barry%20laverie%2C%2020%20avenue%20Roger%20Tissandi%C3%A9%2C%2031600%20Muret" target="_blank" rel="noopener">🗺️ Voir sur la carte</a>
+  
+ </div></article>
+<article class="card" id="lav-pyrenees">
+ <div class="card-h"><div class="badge" style="font-size:34px">🫧</div>
+  <div><span class="kind lav">Prix à vérifier</span><h3 style="margin-top:6px">Laverie des Pyrénées</h3><p class="what">Laverie libre-service très propre. Lessive comprise dans la machine.</p></div></div>
+ <p class="lav-price">💶 Prix affiché sur place</p>
+ <div class="tags"><span class="tag">Lavage 8 et 18 kg</span><span class="tag">Séchoirs 13 kg</span><span class="tag">Lessive incluse</span><span class="tag">Couettes</span></div>
+ <div class="week" aria-label="Jours d'ouverture"><span class="day open">L</span><span class="day open">M</span><span class="day open">M</span><span class="day open">J</span><span class="day open">V</span><span class="day open">S</span><span class="day open">D</span></div>
+ <ul class="hours"><li>Tous les jours : 6h – 22h</li></ul>
+ <div class="info"><p>📍 <span>3 avenue des Pyrénées, 31600 Muret</span></p></div>
+ <div class="acts">
+  <a class="btn main" href="https://www.google.com/maps/dir/?api=1&destination=3%20avenue%20des%20Pyr%C3%A9n%C3%A9es%2C%2031600%20Muret" target="_blank" rel="noopener">🧭 Itinéraire</a>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Laverie%20des%20Pyr%C3%A9n%C3%A9es%2C%203%20avenue%20des%20Pyr%C3%A9n%C3%A9es%2C%2031600%20Muret" target="_blank" rel="noopener">🗺️ Voir sur la carte</a>
+  <a class="btn" href="tel:0675556736">📞 06 75 55 67 36</a>
+ </div></article>
+<article class="card" id="lav-speedqueen">
+ <div class="card-h"><div class="badge" style="font-size:34px">🫧</div>
+  <div><span class="kind lav">Prix à vérifier</span><h3 style="margin-top:6px">Laverie Speed Queen</h3><p class="what">Laverie libre-service avec café, canapé et tables pour plier.</p></div></div>
+ <p class="lav-price">💶 Prix affiché sur place</p>
+ <div class="tags"><span class="tag">Lavage 8 et 18 kg</span><span class="tag">Séchage</span><span class="tag">Lessive incluse</span><span class="tag">Espèces, billets ou carte</span></div>
+ <div class="week" aria-label="Jours d'ouverture"><span class="day open">L</span><span class="day open">M</span><span class="day open">M</span><span class="day open">J</span><span class="day open">V</span><span class="day open">S</span><span class="day open">D</span></div>
+ <ul class="hours"><li>Tous les jours : 6h – 22h</li></ul>
+ <div class="info"><p>📍 <span>38 avenue Jacques Douzans, 31600 Muret</span></p></div>
+ <div class="acts">
+  <a class="btn main" href="https://www.google.com/maps/dir/?api=1&destination=38%20avenue%20Jacques%20Douzans%2C%2031600%20Muret" target="_blank" rel="noopener">🧭 Itinéraire</a>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Laverie%20Speed%20Queen%2C%2038%20avenue%20Jacques%20Douzans%2C%2031600%20Muret" target="_blank" rel="noopener">🗺️ Voir sur la carte</a>
+  <a class="btn" href="tel:0760255456">📞 07 60 25 54 56</a>
+ </div></article>
+<article class="card" id="lav-washme">
+ <div class="card-h"><div class="badge" style="font-size:34px">🫧</div>
+  <div><span class="kind lav">Prix à vérifier</span><h3 style="margin-top:6px">Wash Me (Revolution Laundry) – station Avia</h3><p class="what">Laverie en plein air sur le parking de la station Avia.</p></div></div>
+ <p class="lav-price">💶 Prix affiché sur la machine</p>
+ <div class="tags"><span class="tag">Lavage 8 et 18 kg</span><span class="tag">Séchoir 18 kg</span><span class="tag">Lessive incluse</span><span class="tag">Carte ou espèces</span></div>
+ <div class="week" aria-label="Jours d'ouverture"><span class="day open">L</span><span class="day open">M</span><span class="day open">M</span><span class="day open">J</span><span class="day open">V</span><span class="day open">S</span><span class="day open">D</span></div>
+ <ul class="hours"><li>Selon les horaires de la station</li><li>Environ 8h30 – 19h</li></ul>
+ <div class="info"><p>📍 <span>Station Avia, 68 avenue Jacques Douzans, 31600 Muret</span></p></div>
+ <div class="acts">
+  <a class="btn main" href="https://www.google.com/maps/dir/?api=1&destination=Station%20Avia%2C%2068%20avenue%20Jacques%20Douzans%2C%2031600%20Muret" target="_blank" rel="noopener">🧭 Itinéraire</a>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Wash%20Me%20%28Revolution%20Laundry%29%2C%20Station%20Avia%2C%2068%20avenue%20Jacques%20Douzans%2C%2031600%20Muret" target="_blank" rel="noopener">🗺️ Voir sur la carte</a>
+  
+ </div></article>
+<article class="card" id="lav-atrium">
+ <div class="card-h"><div class="badge" style="font-size:34px">🫧</div>
+  <div><span class="kind lav">Pressing · le plus cher</span><h3 style="margin-top:6px">L'Atrium – Pressing</h3><p class="what">Ce n'est pas un libre-service : vous déposez le linge, ils le lavent pour vous.</p></div></div>
+ <p class="lav-price">💶 Prix à la pièce (plus cher)</p>
+ <div class="tags"><span class="tag">Pressing</span><span class="tag">Couettes, tapis</span><span class="tag">Retouches</span></div>
+ <div class="week" aria-label="Jours d'ouverture"><span class="day">L</span><span class="day open">M</span><span class="day open">M</span><span class="day open">J</span><span class="day open">V</span><span class="day open">S</span><span class="day">D</span></div>
+ <ul class="hours"><li>Mardi → vendredi : 8h30 – 19h</li><li>Samedi : 9h – 18h</li><li>Fermé dimanche et lundi</li></ul>
+ <div class="info"><p>📍 <span>50 avenue Jacques Douzans, 31600 Muret</span></p></div>
+ <div class="acts">
+  <a class="btn main" href="https://www.google.com/maps/dir/?api=1&destination=50%20avenue%20Jacques%20Douzans%2C%2031600%20Muret" target="_blank" rel="noopener">🧭 Itinéraire</a>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=L%27Atrium%2C%2050%20avenue%20Jacques%20Douzans%2C%2031600%20Muret" target="_blank" rel="noopener">🗺️ Voir sur la carte</a>
+  <a class="btn" href="tel:0561511787">📞 05 61 51 17 87</a>
+ </div></article>
+  </div>
+  <p class="check">Infos vérifiées le 23 décembre 2026. Les prix peuvent changer : regardez le panneau dans la laverie.</p>
 </section>
 <style>
 .ft-price{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
