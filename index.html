@@ -65,6 +65,7 @@ h2 .ico{margin-right:10px}
     <a class="tile live" href="#manger"><span class="ico" aria-hidden="true">🧺</span>Colis alimentaires</a>
     <a class="tile live" href="#vetir"><span class="ico" aria-hidden="true">👕</span>Se vêtir</a>
     <a class="tile live" href="#laver"><span class="ico" aria-hidden="true">🫧</span>Laveries</a>
+    <a class="tile live" href="#pharmacie"><span class="ico" aria-hidden="true">💊</span>Pharmacie de garde</a>
     <a class="tile live" href="#fairtiq"><span class="ico" aria-hidden="true">🚆</span>Train · FAIRTIQ</a>
     <a class="tile live" href="#infos"><span class="ico" aria-hidden="true">📣</span>Infos Muret</a>
     <a class="tile live" href="#sorties"><span class="ico" aria-hidden="true">🎡</span>Sorties en famille</a>
@@ -220,6 +221,65 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);fo
   </div>
   <p class="check">Infos vérifiées le 23 décembre 2026. Les prix peuvent changer : regardez le panneau dans la laverie.</p>
 </section>
+<style>
+.ph-now{background:light-dark(#e6f6ec,#163a24);border:3px solid #2f7d4f;border-radius:20px;padding:18px;margin:14px 0}
+.ph-now h3{font-size:26px;margin:4px 0}.ph-now .lbl{font-weight:800;color:light-dark(#2f7d4f,#8fe0ad);font-size:17px}
+.ph-night{background:light-dark(#eef1fb,#1f2540);border:2px solid #4c5fd5;border-radius:16px;padding:16px;margin:14px 0}
+.ph-cal{margin:14px 0}.ph-cal details{background:var(--card);border:2px solid var(--line);border-radius:14px;margin:8px 0;padding:10px 14px}
+.ph-cal summary{font-weight:800;font-size:19px;cursor:pointer}.ph-cal li{padding:6px 0;border-bottom:1px solid var(--line);list-style:none}
+.ph-cal li.cur{background:light-dark(#e6f6ec,#163a24);font-weight:800;border-radius:8px;padding-left:6px}
+</style>
+<section class="wrap sec" id="pharmacie">
+  <h2><span class="ico" aria-hidden="true">💊</span>Pharmacie de garde à Muret</h2>
+  <div class="ph-now" id="phNow"></div>
+  <div class="tip"><b>Comment ça marche :</b> la pharmacie de garde change chaque semaine, du lundi au dimanche. Elle est ouverte jusqu'à 22h, même le dimanche et les jours fériés. Appelez avant de vous déplacer.</div>
+  <div class="ph-night"><b>🌙 Après 22h, tous les jours :</b> Pharmacie de nuit de Toulouse<br>📍 76 allées Jean Jaurès, 31000 Toulouse
+   <div class="acts" style="padding:8px 0 0"><a class="btn main" href="tel:0561623805">📞 05 61 62 38 05</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=76%20all%C3%A9es%20Jean%20Jaur%C3%A8s%2C%2031000%20Toulouse" target="_blank" rel="noopener">🧭 Itinéraire</a></div></div>
+  <div class="tip"><b>À prendre avec vous :</b> carte Vitale (ou attestation de Sécurité sociale), carte de mutuelle, ordonnance si vous en avez une.<br><b>Bon à savoir :</b> la pharmacie de garde demande un petit supplément (indemnité de garde). Avec une ordonnance, il est remboursé à 65 % par la Sécurité sociale. Sans ordonnance, il reste à payer.</div>
+  <h3 style="margin-top:18px">📅 Calendrier 2027</h3>
+  <div class="ph-cal" id="phCal"></div>
+  <h3 style="margin-top:18px">Les 9 pharmacies de Muret</h3>
+  <div class="list" id="listPh">
+<article class="card ph-card" id="ph-ader"><div class="card-h"><div class="badge" style="font-size:32px">💊</div><div><h3>Pharmacie Clément Ader</h3><p class="what">📍 2 rue Frédéric Petit, 31600 Muret</p></div></div>
+ <div class="acts"><a class="btn main" href="tel:0561510619">📞 05 61 51 06 19</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Pharmacie%20Cl%C3%A9ment%20Ader%2C%202%20rue%20Fr%C3%A9d%C3%A9ric%20Petit%2C%2031600%20Muret" target="_blank" rel="noopener">🧭 Itinéraire</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Pharmacie%20Cl%C3%A9ment%20Ader%2C%202%20rue%20Fr%C3%A9d%C3%A9ric%20Petit%2C%2031600%20Muret" target="_blank" rel="noopener">🗺️ Carte</a></div></article>
+<article class="card ph-card" id="ph-europe"><div class="card-h"><div class="badge" style="font-size:32px">💊</div><div><h3>Pharmacie de l'Europe</h3><p class="what">📍 9 rue Monès del Pujol, 31600 Muret</p></div></div>
+ <div class="acts"><a class="btn main" href="tel:0561511352">📞 05 61 51 13 52</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Pharmacie%20de%20l%27Europe%2C%209%20rue%20Mon%C3%A8s%20del%20Pujol%2C%2031600%20Muret" target="_blank" rel="noopener">🧭 Itinéraire</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Pharmacie%20de%20l%27Europe%2C%209%20rue%20Mon%C3%A8s%20del%20Pujol%2C%2031600%20Muret" target="_blank" rel="noopener">🗺️ Carte</a></div></article>
+<article class="card ph-card" id="ph-pyrenees"><div class="card-h"><div class="badge" style="font-size:32px">💊</div><div><h3>Pharmacie des Pyrénées</h3><p class="what">📍 5 rue Mozart, 31600 Muret</p></div></div>
+ <div class="acts"><a class="btn main" href="tel:0561513139">📞 05 61 51 31 39</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Pharmacie%20des%20Pyr%C3%A9n%C3%A9es%2C%205%20rue%20Mozart%2C%2031600%20Muret" target="_blank" rel="noopener">🧭 Itinéraire</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Pharmacie%20des%20Pyr%C3%A9n%C3%A9es%2C%205%20rue%20Mozart%2C%2031600%20Muret" target="_blank" rel="noopener">🗺️ Carte</a></div></article>
+<article class="card ph-card" id="ph-barry"><div class="card-h"><div class="badge" style="font-size:32px">💊</div><div><h3>Pharmacie du Barry</h3><p class="what">📍 Centre commercial du Barry, 31600 Muret</p></div></div>
+ <div class="acts"><a class="btn main" href="tel:0561569000">📞 05 61 56 90 00</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Pharmacie%20du%20Barry%2C%20Centre%20commercial%20du%20Barry%2C%2031600%20Muret" target="_blank" rel="noopener">🧭 Itinéraire</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Pharmacie%20du%20Barry%2C%20Centre%20commercial%20du%20Barry%2C%2031600%20Muret" target="_blank" rel="noopener">🗺️ Carte</a></div></article>
+<article class="card ph-card" id="ph-eole"><div class="card-h"><div class="badge" style="font-size:32px">💊</div><div><h3>Pharmacie Eole</h3><p class="what">📍 153 avenue Jacques Douzans, 31600 Muret</p></div></div>
+ <div class="acts"><a class="btn main" href="tel:0561486293">📞 05 61 48 62 93</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Pharmacie%20Eole%2C%20153%20avenue%20Jacques%20Douzans%2C%2031600%20Muret" target="_blank" rel="noopener">🧭 Itinéraire</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Pharmacie%20Eole%2C%20153%20avenue%20Jacques%20Douzans%2C%2031600%20Muret" target="_blank" rel="noopener">🗺️ Carte</a></div></article>
+<article class="card ph-card" id="ph-maurel"><div class="card-h"><div class="badge" style="font-size:32px">💊</div><div><h3>Pharmacie Maurel</h3><p class="what">📍 2 avenue Jacques Douzans, 31600 Muret</p></div></div>
+ <div class="acts"><a class="btn main" href="tel:0561510020">📞 05 61 51 00 20</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Pharmacie%20Maurel%2C%202%20avenue%20Jacques%20Douzans%2C%2031600%20Muret" target="_blank" rel="noopener">🧭 Itinéraire</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Pharmacie%20Maurel%2C%202%20avenue%20Jacques%20Douzans%2C%2031600%20Muret" target="_blank" rel="noopener">🗺️ Carte</a></div></article>
+<article class="card ph-card" id="ph-notredame"><div class="card-h"><div class="badge" style="font-size:32px">💊</div><div><h3>Pharmacie Notre-Dame</h3><p class="what">📍 14 boulevard de Lamasquère, 31600 Muret</p></div></div>
+ <div class="acts"><a class="btn main" href="tel:0534460660">📞 05 34 46 06 60</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Pharmacie%20Notre-Dame%2C%2014%20boulevard%20de%20Lamasqu%C3%A8re%2C%2031600%20Muret" target="_blank" rel="noopener">🧭 Itinéraire</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Pharmacie%20Notre-Dame%2C%2014%20boulevard%20de%20Lamasqu%C3%A8re%2C%2031600%20Muret" target="_blank" rel="noopener">🗺️ Carte</a></div></article>
+<article class="card ph-card" id="ph-occitane"><div class="card-h"><div class="badge" style="font-size:32px">💊</div><div><h3>Pharmacie Occitane</h3><p class="what">📍 25 avenue Vincent Auriol, 31600 Muret</p></div></div>
+ <div class="acts"><a class="btn main" href="tel:0561510469">📞 05 61 51 04 69</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Pharmacie%20Occitane%2C%2025%20avenue%20Vincent%20Auriol%2C%2031600%20Muret" target="_blank" rel="noopener">🧭 Itinéraire</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Pharmacie%20Occitane%2C%2025%20avenue%20Vincent%20Auriol%2C%2031600%20Muret" target="_blank" rel="noopener">🗺️ Carte</a></div></article>
+<article class="card ph-card" id="ph-rivedroite"><div class="card-h"><div class="badge" style="font-size:32px">💊</div><div><h3>Pharmacie Rive Droite</h3><p class="what">📍 40 avenue Roger Tissandié, 31600 Muret</p></div></div>
+ <div class="acts"><a class="btn main" href="tel:0561510035">📞 05 61 51 00 35</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Pharmacie%20Rive%20Droite%2C%2040%20avenue%20Roger%20Tissandi%C3%A9%2C%2031600%20Muret" target="_blank" rel="noopener">🧭 Itinéraire</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Pharmacie%20Rive%20Droite%2C%2040%20avenue%20Roger%20Tissandi%C3%A9%2C%2031600%20Muret" target="_blank" rel="noopener">🗺️ Carte</a></div></article>
+  </div>
+  <p class="check">Source : calendrier officiel des pharmacies de garde de Muret 2027. Urgence vitale : appelez le 15.</p>
+</section>
+<script>
+(()=>{const X={"P": {"ader": ["Pharmacie Clément Ader", "2 rue Frédéric Petit, 31600 Muret", "05 61 51 06 19"], "europe": ["Pharmacie de l'Europe", "9 rue Monès del Pujol, 31600 Muret", "05 61 51 13 52"], "pyrenees": ["Pharmacie des Pyrénées", "5 rue Mozart, 31600 Muret", "05 61 51 31 39"], "barry": ["Pharmacie du Barry", "Centre commercial du Barry, 31600 Muret", "05 61 56 90 00"], "eole": ["Pharmacie Eole", "153 avenue Jacques Douzans, 31600 Muret", "05 61 48 62 93"], "maurel": ["Pharmacie Maurel", "2 avenue Jacques Douzans, 31600 Muret", "05 61 51 00 20"], "notredame": ["Pharmacie Notre-Dame", "14 boulevard de Lamasquère, 31600 Muret", "05 34 46 06 60"], "occitane": ["Pharmacie Occitane", "25 avenue Vincent Auriol, 31600 Muret", "05 61 51 04 69"], "rivedroite": ["Pharmacie Rive Droite", "40 avenue Roger Tissandié, 31600 Muret", "05 61 51 00 35"]}, "W": [["2027-01-04", "occitane", ""], ["2027-01-11", "notredame", ""], ["2027-01-18", "ader", ""], ["2027-01-25", "pyrenees", ""], ["2027-02-01", "europe", ""], ["2027-02-08", "barry", ""], ["2027-02-15", "maurel", ""], ["2027-02-22", "rivedroite", ""], ["2027-03-01", "eole", ""], ["2027-03-08", "europe", ""], ["2027-03-15", "pyrenees", ""], ["2027-03-22", "ader", ""], ["2027-03-29", "barry", "Pâques"], ["2027-04-05", "notredame", ""], ["2027-04-12", "occitane", ""], ["2027-04-19", "maurel", ""], ["2027-04-26", "rivedroite", "1er mai"], ["2027-05-03", "pyrenees", "Ascension – 8 mai"], ["2027-05-10", "europe", ""], ["2027-05-17", "eole", "Pentecôte"], ["2027-05-24", "ader", ""], ["2027-05-31", "barry", ""], ["2027-06-07", "maurel", ""], ["2027-06-14", "occitane", ""], ["2027-06-21", "notredame", ""], ["2027-06-28", "europe", ""], ["2027-07-05", "rivedroite", ""], ["2027-07-12", "ader", "14 juillet"], ["2027-07-19", "barry", ""], ["2027-07-26", "pyrenees", ""], ["2027-08-02", "maurel", ""], ["2027-08-09", "eole", "15 août"], ["2027-08-16", "occitane", ""], ["2027-08-23", "notredame", ""], ["2027-08-30", "ader", ""], ["2027-09-06", "pyrenees", ""], ["2027-09-13", "maurel", ""], ["2027-09-20", "barry", ""], ["2027-09-27", "europe", ""], ["2027-10-04", "occitane", ""], ["2027-10-11", "rivedroite", ""], ["2027-10-18", "notredame", ""], ["2027-10-25", "eole", ""], ["2027-11-01", "maurel", "1er novembre"], ["2027-11-08", "occitane", "11 novembre"], ["2027-11-15", "ader", ""], ["2027-11-22", "pyrenees", ""], ["2027-11-29", "rivedroite", ""], ["2027-12-06", "barry", ""], ["2027-12-13", "eole", ""], ["2027-12-20", "notredame", "Noël"], ["2027-12-27", "europe", "Nouvel an"]]};
+const M=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const dt=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const f=d=>d.getDate()+(d.getDate()===1?"er":"")+" "+M[d.getMonth()];
+const now=new Date();const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+let cur=-1;X.W.forEach((w,i)=>{const a=dt(w[0]);if(t0>=a&&t0<=add(a,6))cur=i});
+const box=document.getElementById("phNow");
+const show=(i,lbl)=>{const w=X.W[i],p=X.P[w[1]],a=dt(w[0]),b=add(a,6);
+ box.innerHTML=`<div class="lbl">${lbl}</div><h3>${p[0]}</h3><p>Du lundi ${f(a)} au dimanche ${f(b)}${w[2]?" ("+w[2]+")":""} · jusqu'à 22h</p><p>📍 ${p[1]}</p>
+ <div class="acts" style="padding:8px 0 0"><a class="btn main" href="tel:${p[2].replace(/\s/g,"")}">📞 ${p[2]}</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(p[0]+", "+p[1])}" target="_blank" rel="noopener">🧭 Itinéraire</a></div>`};
+if(cur>=0)show(cur,"✅ Cette semaine, la pharmacie de garde est :");
+else if(t0<dt(X.W[0][0]))show(0,"Première pharmacie de garde 2027 (à partir du 4 janvier) :");
+else box.innerHTML='<div class="lbl">Le calendrier 2027 est terminé.</div><p>Demandez le nouveau calendrier à l\'équipe sociale.</p>';
+const byM={};X.W.forEach((w,i)=>{const m=dt(w[0]).getMonth();(byM[m]=byM[m]||[]).push(i)});
+document.getElementById("phCal").innerHTML=Object.keys(byM).map(m=>`<details${byM[m].includes(cur)?" open":""}><summary>${M[m][0].toUpperCase()+M[m].slice(1)}</summary><ul>${byM[m].map(i=>{const w=X.W[i],a=dt(w[0]),b=add(a,6);return `<li class="${i===cur?"cur":""}">Du ${f(a)} au ${f(b)}${w[2]?" · "+w[2]:""} : <b>${X.P[w[1]][0]}</b></li>`}).join("")}</ul></details>`).join("");
+})();
+</script>
 <style>
 .ft-price{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
 .ft-price div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
